@@ -63,14 +63,7 @@
         <button type="submit" class="btn btn-primary mt-3">Make Payment</button>
     </div>
 
-    @* <div class="mt-4" id="paymentSection">
-        <h4>Select Payment Method</h4>
-        <div class="btn-group mb-3" role="group">
-            <button type="button" class="btn btn-outline-primary">Cash</button>
-            <button type="button" class="btn btn-outline-secondary">Card</button>
-            <button type="button" class="btn btn-outline-success">UPI</button>
-        </div>
-    </div> *@
+    
     <input type="hidden" name="paymentMethod" id="paymentMethod" value="Cash" />
 
     <div class="btn-group mb-3" role="group">
@@ -83,35 +76,63 @@
 @section Scripts {
     <script src="~/js/pharmacy.js"></script>
     <script>
-        // document.getElementById("generateBill").addEventListener("click", function () {
+        
+
+        //     document.getElementById("generateBill").addEventListener("click", function () {
         //     const selected = document.querySelectorAll(".medicine:checked");
         //     const billItems = document.getElementById("billItems");
         //     const totalAmount = document.getElementById("totalAmount");
         //     let total = 0;
+        //     let hasError = false;
         //     billItems.innerHTML = "";
 
         //     selected.forEach(item => {
+        //         const medId = item.value;
         //         const name = item.dataset.name;
         //         const price = parseFloat(item.dataset.price);
-        //         total += price;
+        //         const quantityInput = document.querySelector(`.quantity-input[data-id='${medId}']`);
+        //         const qty = parseInt(quantityInput.value);
+        //         const max = parseInt(quantityInput.getAttribute("max"));
 
-        //         const li = document.createElement("li");
-        //         li.className = "list-group-item";
-        //         li.textContent = `${name} - ₹${price}`;
-        //         billItems.appendChild(li);
+        //         ✅ Validate quantity before generating bill
+        //         if (isNaN(qty) || qty < 1 || qty > max) {
+        //             quantityInput.classList.add("is-invalid");
+        //             quantityInput.setCustomValidity("Value must be between 1 and available stock.");
+        //             hasError = true;
+        //         } else {
+        //             quantityInput.classList.remove("is-invalid");
+        //             quantityInput.setCustomValidity("");
+        //             const lineTotal = price * qty;
+        //             total += lineTotal;
+
+        //             const li = document.createElement("li");
+        //             li.className = "list-group-item";
+        //             li.textContent = `${name} × ${qty} = ₹${lineTotal.toFixed(2)}`;
+        //             billItems.appendChild(li);
+        //         }
         //     });
+
+        //     if (hasError) {
+        //         alert("Please correct quantity values before generating the bill.");
+        //         document.getElementById("billSection").style.display = "none";
+        //         return;
+        //     }
 
         //     totalAmount.textContent = total.toFixed(2);
         //     document.getElementById("billSection").style.display = "block";
         // });
-
-            document.getElementById("generateBill").addEventListener("click", function () {
+                document.getElementById("generateBill").addEventListener("click", function () {
             const selected = document.querySelectorAll(".medicine:checked");
             const billItems = document.getElementById("billItems");
             const totalAmount = document.getElementById("totalAmount");
+            const billSection = document.getElementById("billSection");
+            const form = document.querySelector("form");
             let total = 0;
             let hasError = false;
             billItems.innerHTML = "";
+
+            // Remove old hidden inputs
+            document.querySelectorAll(".dynamic-input").forEach(e => e.remove());
 
             selected.forEach(item => {
                 const medId = item.value;
@@ -121,14 +142,14 @@
                 const qty = parseInt(quantityInput.value);
                 const max = parseInt(quantityInput.getAttribute("max"));
 
-                // ✅ Validate quantity before generating bill
                 if (isNaN(qty) || qty < 1 || qty > max) {
                     quantityInput.classList.add("is-invalid");
-                    quantityInput.setCustomValidity("Value must be between 1 and available stock.");
+                    quantityInput.setCustomValidity("Invalid quantity.");
                     hasError = true;
                 } else {
                     quantityInput.classList.remove("is-invalid");
                     quantityInput.setCustomValidity("");
+
                     const lineTotal = price * qty;
                     total += lineTotal;
 
@@ -136,18 +157,34 @@
                     li.className = "list-group-item";
                     li.textContent = `${name} × ${qty} = ₹${lineTotal.toFixed(2)}`;
                     billItems.appendChild(li);
+
+                    // ✅ Add hidden inputs for selected medicine and quantity
+                    const medInput = document.createElement("input");
+                    medInput.type = "hidden";
+                    medInput.name = "selectedMedicineIds";
+                    medInput.value = medId;
+                    medInput.classList.add("dynamic-input");
+                    form.appendChild(medInput);
+
+                    const qtyInput = document.createElement("input");
+                    qtyInput.type = "hidden";
+                    qtyInput.name = "quantities";
+                    qtyInput.value = qty;
+                    qtyInput.classList.add("dynamic-input");
+                    form.appendChild(qtyInput);
                 }
             });
 
             if (hasError) {
                 alert("Please correct quantity values before generating the bill.");
-                document.getElementById("billSection").style.display = "none";
+                billSection.style.display = "none";
                 return;
             }
 
             totalAmount.textContent = total.toFixed(2);
-            document.getElementById("billSection").style.display = "block";
+            billSection.style.display = "block";
         });
+
         </script>
 
    

@@ -9,8 +9,8 @@ namespace CureHospital.Models
         [Key]
         public int MedicineId { get; set; }
 
-        [Required]
-        public int PatientId { get; set; }
+       
+        //public int PatientId { get; set; }
 
         [Required]
         [MaxLength(200)]
@@ -33,9 +33,9 @@ namespace CureHospital.Models
         [Display(Name = "Expiry Date")]
         public DateTime ExpiryDate { get; set; }
 
-        [ForeignKey("PatientId")]
-        [Display(Name = "Prescribed To")]
-        public Patient Patient { get; set; } = null!;
+        //[ForeignKey("PatientId")]
+        //[Display(Name = "Prescribed To")]
+        //public Patient Patient { get; set; } = null!;
     }
 
 

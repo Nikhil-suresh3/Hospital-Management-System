@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Lab Profile";
+
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+
+}
+
+
+<h2 class="mb-4">Profile</h2>
+<div class="card mx-auto p-4 shadow" style="max-width: 500px">
+    <form id="profileForm">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" value="John Doe" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="john.doe@example.com" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Joined Date</label>
+            <input type="text" class="form-control" value="01 April 2023" readonly />
+        </div>
+        <div class="mb-3">
+            <label for="profileShift" class="form-label">Shift Timings</label>
+            <select class="form-select" id="profileShift">
+                <option selected>9AM - 6PM</option>
+                <option>6PM - 2AM</option>
+                <option>Night Shift</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+
+    <div id="profileMessage" class="alert alert-success mt-3 d-none" role="alert">
+        Shift timing updated successfully!
+    </div>
+</div>
+
+@section Scripts {
+    <script></script>
+}

@@ -1,0 +1,169 @@
+﻿@* @model LabReport
+@{
+    ViewData["Title"] = "Upload Lab Report";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+ *@
+
+
+@* <form asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Report Type</label>
+        <input type="text" asp-for="TestType" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="TestType" class="form-label">Report Type</label>
+        <select asp-for="TestType" class="form-select" required>
+            <option value="">-- Select Test Type --</option>
+            <option value="Blood Test">Blood Test</option>
+            <option value="X-Ray">X-Ray</option>
+            <option value="MRI">MRI</option>
+            <option value="CT Scan">CT Scan</option>
+            <option value="Urine Test">Urine Test</option>
+            <option value="ECG">ECG</option>
+            <option value="Liver Function Test">Liver Function Test</option>
+            <option value="Thyroid Test">Thyroid Test</option>
+            <option value="COVID-19 Test">COVID-19 Test</option>
+        </select>
+    </div> *@
+
+
+
+    @* <div class="mb-3"> *@
+        @* <label>Select Patient</label>
+        <select asp-for="PatientId" class="form-select" required>
+            <option value="">-- Select Patient --</option> *@
+            @* @foreach (var p in ViewBag.Patients as List<Patient>)
+            {
+                <option value="@p.PatientId">@p.User.Name</option>
+            } *@
+            @* @if (ViewBag.Patients != null)
+            {
+                <select asp-for="PatientId" class="form-select" required>
+                    <option value="">-- Select Patient --</option>
+                    @foreach (var p in ViewBag.Patients as List<Patient>)
+                    {
+                        <option value="@p.PatientId">@p.User.Name (@p.User.Email)</option>
+                    }
+                </select>
+            }
+            else
+            {
+                <p class="text-danger">No patients found. Please check database.</p>
+            } *@
+
+       @* </select> *@
+@*     </div>
+
+    <div class="mb-3">
+        <label>Upload File</label>
+        <input type="file" name="file" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload & Generate Bill</button>
+</form> *@
+@{
+    ViewData["Title"] = "Upload Lab Report";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Upload Lab Report</h2>
+
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+    @* <div class="mb-3">
+        <label>Test Type</label>
+        <select name="TestType" class="form-select" required>
+            <option value="">-- Select Test Type --</option>
+            @foreach (var type in ViewBag.TestTypes as List<string>)
+            {
+                <option value="@type">@type</option>
+            }
+        </select>
+    </div> *@
+    <div class="mb-3">
+        <label>Test Type</label>
+        @if (ViewBag.TestTypes is List<string> testTypes && testTypes.Any())
+        {
+            <select name="TestType" class="form-select" required>
+                <option value="">-- Select Test Type --</option>
+                @foreach (var type in testTypes)
+                {
+                    <option value="@type">@type</option>
+                }
+            </select>
+        }
+        else
+        {
+            <p class="text-danger">No test types available. Please check configuration.</p>
+        }
+    </div>
+
+
+    <div class="mb-3">
+        <label>Select Patient</label>
+        <select name="PatientId" class="form-select" required>
+            <option value="">-- Select Patient --</option>
+            @foreach (var p in ViewBag.Patients as List<Patient>)
+            {
+                <option value="@p.PatientId">@p.User.Name (@p.User.Email)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Select Doctor</label>
+        <select name="DoctorId" class="form-select" required>
+            <option value="">-- Select Doctor --</option>
+            @foreach (var d in ViewBag.Doctors as List<Doctor>)
+            {
+                <option value="@d.DoctorId">@d.User.Name (@d.User.Email)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Upload Report (PDF)</label>
+        <input type="file" name="file" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Amount</label>
+        <input type="text" id="reportAmount" class="form-control" readonly />
+    </div>
+
+
+    <div class="mb-3">
+        <label>Payment Method</label>
+        <select name="paymentMethod" class="form-select" required>
+            <option value="Cash">Cash</option>
+            <option value="Upi">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Upload & Generate Bill</button>
+</form>
+@section Scripts {
+    <script>
+        const testPrices = {
+            "Blood Test": 500,
+            "X-Ray": 800,
+            "MRI": 2000,
+            "CT Scan": 1500,
+            "ECG": 600,
+            "Urine Test": 300
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const testTypeSelect = document.querySelector("select[name='TestType']");
+            const amountInput = document.getElementById("reportAmount");
+
+            if (testTypeSelect && amountInput) {
+                testTypeSelect.addEventListener("change", function () {
+                    const selected = testTypeSelect.value;
+                    amountInput.value = testPrices[selected] ? `₹ ${testPrices[selected]}` : "";
+                });
+            }
+        });
+    </script>
+}
+
