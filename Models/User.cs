@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace HospitalManagementSystem.Models
+namespace CureHospital.Models
 {
     public class User
     {
