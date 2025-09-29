@@ -11,58 +11,39 @@ namespace CureHospital.Models
     {
 
         [Key]
-
         public int ReportId { get; set; }
 
         [Required]
-
         [Display(Name = "Patient")]
-
         public int PatientId { get; set; }
 
         [Required]
-
         [Display(Name = "Doctor")]
-
         public int DoctorId { get; set; }
-
+        //
         [Required]
-
         [MaxLength(100)]
-
         [Display(Name = "Test Type")]
-
         public string TestType { get; set; } = string.Empty;
 
-
-        [Display(Name = "Report File")]
-
-        public byte[]? ReportFile { get; set; }
-
-
+        [Required]
         [MaxLength(255)]
+        [Display(Name = "Report File Path")]
+        public string ReportFile { get; set; } = string.Empty;
 
-        public string? FileName { get; set; }
-
-        [MaxLength(100)]
-
-        public string? ContentType { get; set; }
-        
         [Required]
         [DataType(DataType.DateTime)]
         [Display(Name = "Uploaded On")]
         public DateTime UploadedOn { get; set; }
 
-
-        [ForeignKey("PatientId")]
-
+        [ForeignKey(nameof(PatientId))]
         public Patient Patient { get; set; } = null!;
 
-        [ForeignKey("DoctorId")]
-
+        [ForeignKey(nameof(DoctorId))]
         public Doctor Doctor { get; set; } = null!;
-
     }
 
 }
+
+
 

@@ -248,6 +248,7 @@ namespace CureHospital.Controllers
             var bill = new BillingSection
             {
                 PatientId = patient.PatientId,
+                //i need to correct this line
                 //PatientName = patient.User?.Name ?? "Unknown",
                 BillType = BillType.Pharmacy.ToString(),
                 PaymentMethod = paymentMethod,
