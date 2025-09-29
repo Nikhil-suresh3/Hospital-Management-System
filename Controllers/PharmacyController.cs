@@ -1,11 +1,11 @@
-﻿using HospitalManagementSystem.Models;
+﻿using CureHospital.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 
-namespace HospitalManagementSystem.Controllers
+namespace CureHospital.Controllers
 {
     public class PharmacyController : Controller
     {
@@ -248,7 +248,7 @@ namespace HospitalManagementSystem.Controllers
             var bill = new BillingSection
             {
                 PatientId = patient.PatientId,
-                PatientName = patient.User?.Name ?? "Unknown",
+                //PatientName = patient.User?.Name ?? "Unknown",
                 BillType = BillType.Pharmacy.ToString(),
                 PaymentMethod = paymentMethod,
                 PayStatus = PayStatus.Paid.ToString(),
