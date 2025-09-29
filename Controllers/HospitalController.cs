@@ -119,7 +119,11 @@ namespace CureHospital.Controllers
                 .Where(a => a.DoctorId == doctor.DoctorId);
 
             if (!string.IsNullOrEmpty(searchName))
-                appointments = appointments.Where(a => a.Patient.User.Name.Contains(searchName));
+                appointments = appointments
+    .Where(a => a.Patient != null &&
+                a.Patient.User != null &&
+                a.Patient.User.Name.Contains(searchName));
+
 
             if (searchDate.HasValue)
                 appointments = appointments.Where(a => a.ScheduleDate.Date == searchDate.Value.Date);
@@ -280,6 +284,13 @@ namespace CureHospital.Controllers
             return Json(new { success = true, reports });
         }
 
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            TempData.Clear(); // Clears success/error messages
+                              // Optionally clear session or authentication here
+            return RedirectToAction("StaffLogin");
+        }
 
         public IActionResult Dashboard(string role)
         {

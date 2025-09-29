@@ -24,10 +24,12 @@
                 <i class="bi bi-hospital-fill me-2"></i> Cure Hospital
             </a>
             <div class="d-flex ms-auto">
-                <button class="btn logout-btn text-white fw-semibold"
-                        onclick="window.location.href='@Url.Action("LandingPage", "Hospital")'">
-                    Logout
-                </button>
+                <form asp-controller="Hospital" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="btn logout-btn text-white fw-semibold">
+                        Logout
+                    </button>
+                </form>
+
             </div>
         </div>
     </nav>
