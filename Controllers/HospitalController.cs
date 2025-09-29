@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using HospitalManagementSystem.Models;
+using CureHospital.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
