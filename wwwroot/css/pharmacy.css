@@ -1,0 +1,44 @@
+﻿body {
+    overflow-x: hidden;
+    background-color: #f0f4ff;
+}
+
+.navbar {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* subtle elevation */
+
+    z-index: 1000;
+}
+
+.sidebar {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding-top: 20px;
+    border-right: 2px solid #ffffff33; /* soft white border for contrast */
+}
+
+    .sidebar a {
+        color: white;
+        text-decoration: none;
+        padding: 12px 20px;
+        display: block;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+    }
+
+        .sidebar a:hover {
+            background-color: #3699ff;
+        }
+
+.hidden {
+    display: none;
+}
+
+#paymentSection,
+#scanner {
+    display: none;
+}
+
+    #scanner img {
+        width: 200px;
+    }
