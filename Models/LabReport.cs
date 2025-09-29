@@ -47,6 +47,11 @@ namespace CureHospital.Models
         [MaxLength(100)]
 
         public string? ContentType { get; set; }
+        
+        [Required]
+        [DataType(DataType.DateTime)]
+        [Display(Name = "Uploaded On")]
+        public DateTime UploadedOn { get; set; }
 
 
         [ForeignKey("PatientId")]

@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pharmacy Portal</title>
+
+    <!-- Bootstrap & Icons -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="~/css/pharmacy.css" />
+    <style>
+        .hidden {
+            display: none !important;
+        }
+
+        .sidebar {
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            padding-top: 20px;
+            border-right: 2px solid #ffffff33;
+        }
+
+            .sidebar a {
+                color: white;
+                text-decoration: none;
+                padding: 12px 20px;
+                display: block;
+                font-weight: 500;
+                transition: background-color 0.2s ease;
+            }
+
+                .sidebar a:hover {
+                    background-color: #3699ff;
+                }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" asp-controller="PharmacyMedicine" asp-action="PharmacyDashboard">
+                <i class="bi bi-capsule me-2"></i> Pharmacy Portal
+            </a>
+            <div class="d-flex ms-auto">
+                <button class="btn btn-outline-light" onclick="window.location.href='@Url.Action("LandingPage", "Hospital")'">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar col-md-2 bg-info">
+            <a href="@Url.Action("PharmacyDashboard", "Pharmacy")">Dashboard</a>
+            <a href="@Url.Action("Cart", "Pharmacy")">Cart</a>
+            <a href="@Url.Action("MedicineList", "Pharmacy")">Medicine List</a>
+            <a href="@Url.Action("AddOrEditMedicine", "Pharmacy")">Add Medicine</a>
+            <a href="@Url.Action("DispenseHistory", "Pharmacy")">Dispense History</a>
+            @* <a href="@Url.Action("PharmacyProfile", "Pharmacy")">Profile</a> *@
+           
+
+
+        </div>
+        
+
+        <!-- Main Content -->
+        <main role="main" class="col-md-10 p-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/pharmacy.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
