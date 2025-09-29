@@ -1,11 +1,11 @@
 ﻿using System.Linq;
 using System.Text;
-using HospitalManagementSystem.Models;
+using  CureHospital.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace HospitalManagementSystem.Controllers
+namespace CureHospital.Controllers
 {
     public class PatientController : Controller
     {
@@ -32,7 +32,7 @@ namespace HospitalManagementSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.Users.Any(u => u.Email == model.Email))
+                if (_context.Users.Any(u => u.Email == model.User.Email))
                 {
                     ModelState.AddModelError("Email", "Email is already registered.");
                     ViewData["fullName"] = fullName;
@@ -41,9 +41,9 @@ namespace HospitalManagementSystem.Controllers
 
                 var user = new User
                 {
-                    Email = model.Email,
+                    Email = model.User.Email,
                     Name = fullName,
-                    Gender = model.Gender,
+                    Gender = model.User.Gender,
                     PasswordHash = model.Password, // Plain text password (not secure)
                     Role = UserRole.Patient.ToString()
                 };
@@ -214,9 +214,9 @@ namespace HospitalManagementSystem.Controllers
             }
 
             // Update Patient fields
-            existingPatient.Contact = updatedPatient.Contact;
+            existingPatient.Contact = updatedPatient.User.Contact;
             existingPatient.Address = updatedPatient.Address;
-            existingPatient.Gender = updatedPatient.Gender;
+            existingPatient.Gender = updatedPatient.User.Gender;
             existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
 
             // Update User fields
