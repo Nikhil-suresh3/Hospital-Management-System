@@ -1,4 +1,4 @@
-﻿using HospitalManagementSystem.Models;
+﻿using CureHospital.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Numerics;
