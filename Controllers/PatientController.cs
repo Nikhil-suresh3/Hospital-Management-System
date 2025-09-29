@@ -1,6 +1,6 @@
 ﻿using System.Linq;
 using System.Text;
-using  CureHospital.Models;
+using CureHospital.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -110,7 +110,7 @@ namespace CureHospital.Controllers
                 .Include(p => p.LabReports)
                 .Include(p => p.Medicines)
                 .Include(p => p.Bills)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             if (patient == null)
             {
@@ -132,7 +132,7 @@ namespace CureHospital.Controllers
             var patient = _context.Patients
                 .Include(p => p.Appointments)
                 .ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             var latestAppointment = patient?.Appointments
                 .OrderByDescending(a => a.ScheduleDate)
@@ -152,7 +152,7 @@ namespace CureHospital.Controllers
 
             var patient = _context.Patients
                 .Include(p => p.LabReports)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             return View(patient);
         }
@@ -168,7 +168,7 @@ namespace CureHospital.Controllers
                 .Include(p => p.LabReports)
                 .Include(p => p.Appointments)
                 .ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             return PartialView(patient);
         }
@@ -184,7 +184,7 @@ namespace CureHospital.Controllers
 
             var patient = _context.Patients
                 .Include(p => p.User)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             if (patient == null)
             {
@@ -214,9 +214,9 @@ namespace CureHospital.Controllers
             }
 
             // Update Patient fields
-            existingPatient.Contact = updatedPatient.User.Contact;
+            existingPatient.User.Contact = updatedPatient.User.Contact;
             existingPatient.Address = updatedPatient.Address;
-            existingPatient.Gender = updatedPatient.User.Gender;
+            existingPatient.User.Gender = updatedPatient.User.Gender;
             existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
 
             // Update User fields
@@ -249,7 +249,7 @@ public IActionResult PatientProfilePartial()
 
     var patient = _context.Patients
         .Include(p => p.User)
-        .FirstOrDefault(p => p.Email == email);
+        .FirstOrDefault(p => p.User.Email == email);
             return PartialView("_PatientProfile", patient);
 
         }
@@ -265,11 +265,11 @@ public IActionResult MedicalHistoryPartial()
     var patient = _context.Patients
         .Include(p => p.LabReports)
         .Include(p => p.Appointments).ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-        .FirstOrDefault(p => p.Email == email);
+        .FirstOrDefault(p => p.User.Email == email);
 
     return PartialView("_MedicalHistory", patient);
 }
-
+        //
         // GET: Patient/Logout
         [HttpGet]
         public IActionResult Logout()
