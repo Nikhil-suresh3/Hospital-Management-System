@@ -25,9 +25,9 @@
         <h5 class="text-secondary">Profile Details</h5>
         <hr />
         <p><strong>Name:</strong> @Model.User?.Name</p>
-        <p><strong>Email:</strong> @Model.Email</p>
-        <p><strong>Contact:</strong> @Model.Contact</p>
-        <p><strong>Gender:</strong> @Model.Gender</p>
+        <p><strong>Email:</strong> @Model.User.Email</p>
+        <p><strong>Contact:</strong> @Model.User.Contact</p>
+        <p><strong>Gender:</strong> @Model.User.Gender</p>
         <p><strong>Date of Birth:</strong> @Model.DateOfBirth.ToShortDateString()</p>
         <p><strong>Address:</strong> @Model.Address</p>
 
@@ -53,13 +53,13 @@
 
                 <div class="col-md-6">
                     <label class="form-label">Email</label>
-                    <input type="email" class="form-control" asp-for="Email" readonly />
+                    <input type="email" class="form-control" asp-for="User.Email" readonly />
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Contact</label>
-                    <input type="text" class="form-control" asp-for="Contact" />
-                    <span asp-validation-for="Contact" class="text-danger"></span>
+                    <input type="text" class="form-control" asp-for="User.Contact" />
+                    <span asp-validation-for="User.Contact" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
@@ -70,13 +70,13 @@
 
                 <div class="col-md-6">
                     <label class="form-label">Gender</label>
-                    <select class="form-select" asp-for="Gender">
+                    <select class="form-select" asp-for="User.Gender">
                         <option value="">-- Select Gender --</option>
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
                         <option value="Other">Other</option>
                     </select>
-                    <span asp-validation-for="Gender" class="text-danger"></span>
+                    <span asp-validation-for="User.Gender" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
