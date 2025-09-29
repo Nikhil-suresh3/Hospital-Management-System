@@ -1,4 +1,4 @@
-﻿namespace HospitalManagementSystem.Models
+﻿namespace CureHospital.Models
 {
     public class DispenseLog
     {

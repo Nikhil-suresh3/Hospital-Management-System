@@ -1,7 +1,7 @@
-﻿using HospitalManagementSystem.Models;
+﻿using CureHospital.Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-namespace HospitalManagementSystem.Models
+namespace CureHospital.Models
 {
     // Appointment Model
     // This model captures appointment details, linking patients and doctors,
