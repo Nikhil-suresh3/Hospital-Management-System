@@ -1,6 +1,6 @@
 ﻿using System.Linq;
 using System.Text;
-using HospitalManagementSystem.Models;
+using CureHospital.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

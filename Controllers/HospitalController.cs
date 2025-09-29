@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 
-namespace HospitalManagementSystem.Controllers
+namespace CureHospital.Controllers
 {
     public class HospitalController : Controller
     {
