@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace HospitalManagementSystem.Controllers
+namespace CureHospital.Controllers
 {
     public class LabReportController : Controller
     {

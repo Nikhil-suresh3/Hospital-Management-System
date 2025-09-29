@@ -23,11 +23,17 @@ namespace CureHospital.Controllers
             {
                 TotalMedicines = _context.Medicines.Count(),
                 ExpiringSoonCount = _context.Medicines.Count(m => m.ExpiryDate <= DateTime.Today.AddDays(30)),
-                PatientsVisitedToday = _context.Appointments
-                    .Where(a => a.ScheduleDate.Date == DateTime.Today)
-                    .Select(a => a.PatientId)
+                //PatientsVisitedToday = _context.Appointments
+                //    .Where(a => a.ScheduleDate.Date == DateTime.Today)
+                //    .Select(a => a.PatientId)
+                //    .Distinct()
+                //  .Count()
+                PatientsVisitedToday = _context.BillingSections
+                    .Where(b => b.BillType == "Pharmacy" && b.BillDate.Date == DateTime.Today)
+                    .Select(b => b.PatientId)
                     .Distinct()
-                  .Count()
+                    .Count()
+
             };
 
             return View("~/Views/Pharmacy/PharmacyDashboard.cshtml", model);
@@ -42,6 +48,17 @@ namespace CureHospital.Controllers
 
         // ➕ Add/Edit Medicine Form
         [HttpGet]
+        //public IActionResult AddOrEditMedicine(int? id)
+        //{
+        //    if (id == null)
+        //        return View("~/Views/Pharmacy/AddOrEditMedicine.cshtml", new Medicine());
+
+        //    var medicine = _context.Medicines.Find(id);
+        //    if (medicine == null)
+        //        return NotFound();
+
+        //    return View("~/Views/Pharmacy/AddOrEditMedicine.cshtml", medicine);
+        //}
         public IActionResult AddOrEditMedicine(int? id)
         {
             if (id == null)
@@ -57,8 +74,8 @@ namespace CureHospital.Controllers
         // 💾 Save Medicine
         [HttpPost]
         public IActionResult SaveMedicine(Medicine medicine)
-        {
-            if (!ModelState.IsValid)
+        {            
+            if (ModelState.IsValid)
                 return View("~/Views/Pharmacy/AddOrEditMedicine.cshtml", medicine);
 
             if (medicine.MedicineId == 0)
@@ -82,49 +99,29 @@ namespace CureHospital.Controllers
             return RedirectToAction("MedicineList");
         }
 
-        // 🛒 Cart View
+
         //public IActionResult Cart()
         //{
-        //    var medicines = _context.Medicines.ToList();
+        //    var medicines = _context.Medicines.Where(m => m.QuantityAvailable > 0).ToList();
+        //    var patients = _context.Patients.Include(p => p.User).ToList();
+        //    ViewBag.Patients = patients;
         //    return View("~/Views/Pharmacy/Cart.cshtml", medicines);
         //}
         public IActionResult Cart()
         {
             var medicines = _context.Medicines.Where(m => m.QuantityAvailable > 0).ToList();
-            var patients = _context.Patients.Include(p => p.User).ToList();
+
+            var patients = _context.Patients
+                .Include(p => p.User)
+                .Where(p => p.User.Role == "Patient") // ✅ Only users with role "Patient"
+                .ToList();
+
             ViewBag.Patients = patients;
             return View("~/Views/Pharmacy/Cart.cshtml", medicines);
         }
 
 
-        // 💳 Dispense Selected Medicines
-        //[HttpPost]
-        //public IActionResult DispenseSelectedMedicines(int[] selectedMedicineIds)
-        //{
-        //    var pharmacistEmail = HttpContext.Session.GetString("PharmacistEmail");
-        //    var pharmacist = _context.Users.FirstOrDefault(u => u.Email == pharmacistEmail);
 
-        //    foreach (var id in selectedMedicineIds)
-        //    {
-        //        var med = _context.Medicines.Find(id);
-        //        if (med != null && med.QuantityAvailable > 0)
-        //        {
-        //            med.QuantityAvailable -= 1;
-
-        //            var log = new DispenseLog
-        //            {
-        //                MedicineName = med.MedicineName,
-        //                PharmacistName = pharmacist?.Name ?? "Unknown",
-        //                DispensedOn = DateTime.Now
-        //            };
-
-        //            _context.DispenseLogs.Add(log);
-        //        }
-        //    }
-
-        //    _context.SaveChanges();
-        //    return RedirectToAction("DispenseHistory");
-        //}
 
         // 📜 Dispense History
         public IActionResult DispenseHistory()
@@ -138,81 +135,7 @@ namespace CureHospital.Controllers
         {
             return View("~/Views/Pharmacy/PharmacyProfile.cshtml");
         }
-        //[HttpPost]
-        //public IActionResult DispenseSelectedMedicines(int[] selectedMedicineIds, int[] quantities)
-        //{
-        //    var pharmacistEmail = HttpContext.Session.GetString("PharmacistEmail");
-        //    var pharmacist = _context.Users.FirstOrDefault(u => u.Email == pharmacistEmail);
-
-        //    for (int i = 0; i < selectedMedicineIds.Length; i++)
-        //    {
-        //        var id = selectedMedicineIds[i];
-        //        var qty = quantities[i];
-
-        //        var med = _context.Medicines.Find(id);
-        //        if (med != null && med.QuantityAvailable >= qty)
-        //        {
-        //            med.QuantityAvailable -= qty;
-
-        //            var log = new DispenseLog
-        //            {
-        //                MedicineName = med.MedicineName,
-        //                PharmacistName = pharmacist?.Name ?? "Unknown",
-        //                DispensedOn = DateTime.Now
-        //            };
-
-        //            _context.DispenseLogs.Add(log);
-        //        }
-        //    }
-
-        //    _context.SaveChanges();
-        //    return RedirectToAction("DispenseHistory");
-        //}
-        //[HttpPost]
-        //public IActionResult DispenseSelectedMedicines(int[] selectedMedicineIds, int[] quantities, string paymentMethod)
-        //{
-        //    var pharmacistEmail = HttpContext.Session.GetString("PharmacistEmail");
-        //    var pharmacist = _context.Users.FirstOrDefault(u => u.Email == pharmacistEmail);
-        //    var patientId = 1; // Replace with actual patient ID logic
-        //    decimal totalAmount = 0;
-
-        //    for (int i = 0; i < selectedMedicineIds.Length; i++)
-        //    {
-        //        var id = selectedMedicineIds[i];
-        //        var qty = quantities[i];
-        //        var med = _context.Medicines.Find(id);
-
-        //        if (med != null && med.QuantityAvailable >= qty)
-        //        {
-        //            med.QuantityAvailable -= qty;
-        //            totalAmount += med.UnitPrice * qty;
-
-        //            var log = new DispenseLog
-        //            {
-        //                MedicineName = med.MedicineName,
-        //                PharmacistName = pharmacist?.Name ?? "Unknown",
-        //                DispensedOn = DateTime.Now
-        //            };
-
-        //            _context.DispenseLogs.Add(log);
-        //        }
-        //    }
-
-        //    var bill = new BillingSection
-        //    {
-        //        PatientId = patientId,
-        //        BillType = BillType.Pharmacy.ToString(),
-        //        PaymentMethod = paymentMethod,
-        //        PayStatus = PayStatus.Paid.ToString(),
-        //        Amount = totalAmount,
-        //        BillDate = DateTime.Now
-        //    };
-
-        //    _context.BillingSections.Add(bill);
-        //    _context.SaveChanges();
-
-        //    return RedirectToAction("DispenseHistory");
-        //}
+        
 
         [HttpPost]
         public IActionResult DispenseSelectedMedicines(int patientId, int[] selectedMedicineIds, int[] quantities, string paymentMethod)
@@ -223,10 +146,12 @@ namespace CureHospital.Controllers
 
             decimal totalAmount = 0;
 
+            
             for (int i = 0; i < selectedMedicineIds.Length; i++)
             {
                 var id = selectedMedicineIds[i];
-                var qty = quantities[i];
+                var qty = quantities[i]; // ✅ Make sure this matches the medicine ID
+
                 var med = _context.Medicines.Find(id);
 
                 if (med != null && med.QuantityAvailable >= qty)
@@ -237,7 +162,7 @@ namespace CureHospital.Controllers
                     var log = new DispenseLog
                     {
                         MedicineName = med.MedicineName,
-                        PharmacistName = "raju", // Replace with actual pharmacist name if needed
+                        PharmacistName ="pharmacist",
                         DispensedOn = DateTime.Now
                     };
 
@@ -245,11 +170,11 @@ namespace CureHospital.Controllers
                 }
             }
 
+
             var bill = new BillingSection
             {
                 PatientId = patient.PatientId,
-                //i need to correct this line
-                //PatientName = patient.User?.Name ?? "Unknown",
+                PatientName = patient.User?.Name ?? "Unknown",
                 BillType = BillType.Pharmacy.ToString(),
                 PaymentMethod = paymentMethod,
                 PayStatus = PayStatus.Paid.ToString(),

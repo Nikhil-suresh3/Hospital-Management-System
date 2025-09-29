@@ -13,6 +13,7 @@ namespace CureHospital.Models
 
         [EnumDataType(typeof(BillType))]
         [Required]
+        public string PatientName { get; set; } = string.Empty;
         public string BillType { get; set; } = string.Empty;
 
         [EnumDataType(typeof(PaymentMethod))]

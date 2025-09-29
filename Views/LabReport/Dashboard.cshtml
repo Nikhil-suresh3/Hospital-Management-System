@@ -1,0 +1,75 @@
+﻿@* @model LabDashboardViewModel
+@{
+    ViewData["Title"] = "Lab Technician Dashboard";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Lab Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-header">Total Reports</div>
+            <div class="card-body">
+                <h5 class="card-title">@Model.TotalReports</h5>
+                <p class="card-text">All uploaded lab reports.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow">
+            <div class="card-header">Reports Today</div>
+            <div class="card-body">
+                <h5 class="card-title">@Model.ReportsToday</h5>
+                <p class="card-text">Uploaded today by lab technicians.</p>
+            </div>
+        </div>
+    </div>
+</div> *@
+@model LabDashboardViewModel
+@{
+    ViewData["Title"] = "Lab Technician Dashboard";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Lab Report Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card bg-success text-white p-3">
+            <h4>Total Reports: @Model.TotalReports</h4>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-info text-white p-3">
+            <h4>Reports Today: @Model.ReportsToday</h4>
+        </div>
+    </div>
+</div>
+
+<h4>Report Type Breakdown</h4>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Test Type</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ReportTypes)
+        {
+            <tr>
+                <td>@item.Type</td>
+                <td>@item.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="mt-4">
+    @* <a href="@Url.Action("Upload", "LabReport")" class="btn btn-primary">
+        Upload New Lab Report
+    </a> *@
+    <a href="@Url.Action("Upload", "LabReport")" class="btn btn-primary">Upload New Lab Report</a>
+
+</div>
