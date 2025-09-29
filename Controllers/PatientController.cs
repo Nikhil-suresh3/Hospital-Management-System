@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace HospitalManagementSystem.Controllers
+namespace CureHospital.Controllers
 {
     public class PatientController : Controller
     {
@@ -32,7 +32,7 @@ namespace HospitalManagementSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.Users.Any(u => u.Email == model.Email))
+                if (_context.Users.Any(u => u.Email == model.User.Email))
                 {
                     ModelState.AddModelError("Email", "Email is already registered.");
                     ViewData["fullName"] = fullName;
@@ -41,9 +41,9 @@ namespace HospitalManagementSystem.Controllers
 
                 var user = new User
                 {
-                    Email = model.Email,
+                    Email = model.User.Email,
                     Name = fullName,
-                    Gender = model.Gender,
+                    Gender = model.User.Gender,
                     PasswordHash = model.Password, // Plain text password (not secure)
                     Role = UserRole.Patient.ToString()
                 };
@@ -110,7 +110,7 @@ namespace HospitalManagementSystem.Controllers
                 .Include(p => p.LabReports)
                 .Include(p => p.Medicines)
                 .Include(p => p.Bills)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             if (patient == null)
             {
@@ -132,7 +132,7 @@ namespace HospitalManagementSystem.Controllers
             var patient = _context.Patients
                 .Include(p => p.Appointments)
                 .ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             var latestAppointment = patient?.Appointments
                 .OrderByDescending(a => a.ScheduleDate)
@@ -152,7 +152,7 @@ namespace HospitalManagementSystem.Controllers
 
             var patient = _context.Patients
                 .Include(p => p.LabReports)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             return View(patient);
         }
@@ -168,7 +168,7 @@ namespace HospitalManagementSystem.Controllers
                 .Include(p => p.LabReports)
                 .Include(p => p.Appointments)
                 .ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             return PartialView(patient);
         }
@@ -184,7 +184,7 @@ namespace HospitalManagementSystem.Controllers
 
             var patient = _context.Patients
                 .Include(p => p.User)
-                .FirstOrDefault(p => p.Email == email);
+                .FirstOrDefault(p => p.User.Email == email);
 
             if (patient == null)
             {
@@ -214,9 +214,9 @@ namespace HospitalManagementSystem.Controllers
             }
 
             // Update Patient fields
-            existingPatient.Contact = updatedPatient.Contact;
+            existingPatient.User.Contact = updatedPatient.User.Contact;
             existingPatient.Address = updatedPatient.Address;
-            existingPatient.Gender = updatedPatient.Gender;
+            existingPatient.User.Gender = updatedPatient.User.Gender;
             existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
 
             // Update User fields
@@ -249,7 +249,7 @@ public IActionResult PatientProfilePartial()
 
     var patient = _context.Patients
         .Include(p => p.User)
-        .FirstOrDefault(p => p.Email == email);
+        .FirstOrDefault(p => p.User.Email == email);
             return PartialView("_PatientProfile", patient);
 
         }
@@ -265,11 +265,11 @@ public IActionResult MedicalHistoryPartial()
     var patient = _context.Patients
         .Include(p => p.LabReports)
         .Include(p => p.Appointments).ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-        .FirstOrDefault(p => p.Email == email);
+        .FirstOrDefault(p => p.User.Email == email);
 
     return PartialView("_MedicalHistory", patient);
 }
-
+        //
         // GET: Patient/Logout
         [HttpGet]
         public IActionResult Logout()
