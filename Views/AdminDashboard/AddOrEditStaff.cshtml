@@ -1,0 +1,74 @@
+﻿@model HospitalManagementSystem.Models.User
+@{
+    ViewData["Title"] = Model?.Email == null ? "Add Staff" : "Update Staff";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.HideFooter = true;
+    bool isEdit = Model?.Email != null;
+}
+@section Styles {
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/AdminDashboard.css" rel="stylesheet" />
+}
+
+<div class="container mt-4">
+    <h3>@ViewData["Title"]</h3>
+    <form id="staffForm">
+        <div class="mb-3">
+            <label>Email:</label>
+            <input type="email" class="form-control" id="email" value="@Model?.Email" required />
+        </div>
+        <div class="mb-3">
+            <label>Name:</label>
+            <input type="text" class="form-control" id="name" value="@Model?.Name" required />
+        </div>
+        <div class="mb-3">
+            <label>Contact:</label>
+            <input type="text" class="form-control" id="contact" value="@Model?.Contact" required />
+        </div>
+        <div class="mb-3">
+            <label>Role:</label>
+            <select class="form-select" id="role">
+                <option value="Doctor" selected="@("Doctor" == Model?.Role)">Doctor</option>
+                <option value="Receptionist" selected="@("Receptionist" == Model?.Role)">Receptionist</option>
+                <option value="Pharmacist" selected="@("Pharmacist" == Model?.Role)">Pharmacist</option>
+                <option value="Labtechnician" selected="@("Labtechnician" == Model?.Role)">Lab Technician</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Gender:</label>
+            <select class="form-select" id="gender">
+                <option value="Male" selected="@("Male" == Model?.Gender)">Male</option>
+                <option value="Female" selected="@("Female" == Model?.Gender)">Female</option>
+                <option value="Other" selected="@("Other" == Model?.Gender)">Other</option>
+            </select>
+        </div>
+
+        @if (!isEdit)
+        {
+            <div class="mb-3">
+                <label>Password:</label>
+                <input type="text" class="form-control" id="password" required />
+            </div>
+        }
+
+        <div class="mb-3" id="deptField">
+            <label>Department:</label>
+            <select class="form-select" id="dept">
+                @foreach (var dept in ViewBag.Departments as List<string>)
+                {
+                    <option value="@dept" selected="@(dept == ViewBag.Specialization ? "selected" : null)">
+                        @dept
+                    </option>
+                }
+            </select>
+
+        </div>
+        <button type="submit" class="btn btn-success">@ViewData["Title"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/AdminDashboard/Staff.js"></script>
+}

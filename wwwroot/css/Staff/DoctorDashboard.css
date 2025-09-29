@@ -1,0 +1,53 @@
+﻿body {
+    background-color: #f0f8ff;
+}
+
+.navbar {
+    background-color: #6dd5ed;
+}
+
+.navbar-brand,
+.logout-btn {
+    color: white;
+    font-weight: bold;
+}
+
+.card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+h2 {
+    color: #6dd5ed;
+}
+
+.btn-profile {
+    background-color: #6dd5ed;
+    color: white;
+    font-weight: 600;
+    border: none;
+}
+
+    .btn-profile:hover {
+        background-color: #5ccbe0;
+    }
+
+.stats-box {
+    background-color: #e0f7fa;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.lab-report-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+    .lab-report-card h5 {
+        color: #0077b6;
+        margin-top: 1rem;
+    }

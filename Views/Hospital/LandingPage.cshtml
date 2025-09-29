@@ -1,0 +1,315 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = "Hospital Home";
+
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/LandingPage.css" />
+
+}
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-hospital-fill me-2"></i>Cure Hospital
+            </a>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#about">
+                            <i class="bi bi-info-circle me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Appoint" asp-action="AppointLogin">
+                            <i class="bi bi-calendar me-1"></i> Appointment Booking
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Patient" asp-action="PatientLogin">
+                            <i class="bi bi-person-circle me-1"></i> Patient Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Hospital" asp-action="StaffLogin">
+                            <i class="bi bi-person-badge me-1"></i> Staff Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Admin" asp-action="AdminLogin">
+                            <i class="bi bi-shield-lock me-1"></i> Admin Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<div id="carouselExampleIndicators" class="carousel slide pt-5">
+    <div class="carousel-indicators">
+
+
+        <button type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1"></button>
+        <button type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+        <button type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/Assets/images/shared image.png"
+                 class="img-size d-block w-100 img-fluid"
+                 alt="img1" />
+        </div>
+        <div class="carousel-item">
+            <img src="~/Assets/images/hospital_img-1.jpg"
+                 class="img-size d-block w-100 img-fluid"
+                 alt="img2" />
+        </div>
+        <div class="carousel-item">
+            <img src="~/Assets/images/Copilot_20250820_170409.png"
+                 class="img-size d-block w-100 img-fluid"
+                 alt="img3" />
+        </div>
+    </div>
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+<div class="container mt-5">
+    <div class="row align-items-start">
+        <div class="col-md-5">
+            <img src="~/Assets/images/doctor-img.png"
+                 class="img-fluid me-4 float-start doctor-height" />
+        </div>
+
+        <div class="col-md-7">
+            <!-- Intro Text -->
+            <h3 class="mb-3">Why Cure Hospital?</h3>
+            <p class="mb-4">
+
+                At Cure Hospital, we are committed to delivering compassionate,
+
+                high-quality healthcare through advanced technology and expert care.
+
+                We turn hospital visits into healing journeys. Our system connects
+
+                patients, doctors, and care teams with speed, clarity, and
+
+                compassion—because better care begins with better connection.
+            </p>
+
+          <!-- Icon Grid -->
+          <div class="row text-center">
+            <div class="col-6 mb-4">
+              <i class="fas fa-ambulance text-danger feature-icon"></i>
+              <div class="feature-title">24/7 Ambulance</div>
+              <div class="feature-desc">
+                Rapid emergency response anytime, anywhere.
+              </div>
+              <hr />
+            </div>
+            <div class="col-6 mb-4">
+              <i class="fas fa-vials text-primary feature-icon"></i>
+              <div class="feature-title">Advanced Laboratory</div>
+              <div class="feature-desc">
+                Precision diagnostics with cutting-edge equipment.
+              </div>
+              <hr />
+            </div>
+            <div class="col-6 mb-4">
+              <i class="fas fa-microscope text-success feature-icon"></i>
+              <div class="feature-title">MRI Scanning</div>
+              <div class="feature-desc">
+                High-resolution imaging for accurate diagnosis.
+              </div>
+              <hr />
+            </div>
+            <div class="col-6 mb-4">
+              <i class="fas fa-comments text-info feature-icon"></i>
+              <div class="feature-title">Care Advice</div>
+              <div class="feature-desc">
+                Personalized guidance from our expert team.
+              </div>
+              <hr />
+            </div>
+            <div class="col-6 mb-4">
+              <i class="fas fa-child text-warning feature-icon"></i>
+              <div class="feature-title">ChildCare</div>
+              <div class="feature-desc">
+                Compassionate pediatric services for every stage.
+              </div>
+              <hr />
+            </div>
+            <div class="col-6 mb-4">
+              <i class="fas fa-user-md text-secondary feature-icon"></i>
+              <div class="feature-title">Experienced Doctors</div>
+              <div class="feature-desc">
+                Trusted professionals with decades of expertise.
+              </div>
+              <hr />
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+<section id="doctors" class="section py-5">
+    <div class="container background-color:#ffffe0">
+        <h2 class="text-center mb-9 mt-6">Meet Our Doctors</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card h-100">
+                    <img class="card-img-top"
+                         src="~/Assets/images/doctor1.jpg"
+                         width="255"
+                         height="190"
+                         alt="Doctor 1" />
+                    <div class="card-body">
+                        <h5 class="card-title">Dr.Ayesha Raman</h5>
+                        <p class="card-text">
+
+                            Known for her gentle demeanor and laser-sharp diagnostic
+
+                            skills, Dr. Raman blends neuroscience with child psychology to
+
+                            create personalized care plans for young patients. She’s also
+
+                            a passionate advocate for early intervention programs in rural
+
+                            communities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card h-100">
+                    <img class="card-img-top"
+                         src="~/Assets/images/doctor2.jpg"
+                         width="255"
+                         height="190"
+                         alt="Doctor 2" />
+                    <div class="card-body">
+                        <h5 class="card-title">Dr. Karan Mehta</h5>
+                        <p class="card-text">
+
+                            A perfectionist in the operating room, Dr. Mehta is famous for
+
+                            his calm under pressure and his habit of sketching heart
+
+                            anatomy in his notebook before every major surgery. Outside
+
+                            work, he mentors medical students and plays classical guitar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card h-100">
+                    <img class="card-img-top"
+                         src="~/Assets/images/doctor3.jpg"
+                         width="255"
+                         height="190"
+                         alt="Doctor 3" />
+                    <div class="card-body">
+                        <h5 class="card-title">Dr. Neil D'Souza</h5>
+                        <p class="card-text">
+
+                            With a knack for tracking down elusive pathogens, Dr. D’Souza
+
+                            is often called the “microbe detective.” He’s led several
+
+                            outbreak response teams and is currently working on AI-driven
+
+                            models for disease prediction.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="footer mt-5" style="background-color: #000000;">
+    <div class="container-fluid px-5 py-4 text-white">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5 class="footer-heading">Departments</h5>
+                <ul class="list-unstyled">
+                    <li>Cardiology</li>
+                    <li>ENT</li>
+                    <li>Gynaecology</li>
+                    <li>Orthopaedic</li>
+                    <li>Oncology</li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5 class="footer-heading">Services</h5>
+                <ul class="list-unstyled">
+                    <li>24/7 Ambulance</li>
+                    <li>MRI Scanning</li>
+                    <li>Experienced Doctors</li>
+                    <li>Care Advice</li>
+                    <li>Advanced Laboratory</li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5 class="footer-heading">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Home</a></li>
+                    <li><a href="#" class="footer-link">About</a></li>
+                    <li><a href="#" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5 class="footer-heading">Reach Us</h5>
+                <p class="mb-1">Mobile: <a href="tel:+91789474250" class="footer-link">+91 78947 4250</a></p>
+                <p>Email: <a href="mailto:santhosh@crosscultureconnects.com" class="footer-link">santhosh@crosscultureconnects.com</a></p>
+                <div class="social-icons mt-3">
+                    <a href="https://wa.me/91789474250"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://youtube.com"><i class="fab fa-youtube"></i></a>
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com"><i class="fab fa-facebook"></i></a>
+                    <a href="https://linkedin.com"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="bg-light" />
+        <div class="text-center pt-2">
+            <p class="mb-0">&copy; 2025 Cure Hospital. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>

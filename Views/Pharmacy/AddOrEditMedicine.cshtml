@@ -1,0 +1,38 @@
+﻿@model Medicine
+@{
+    ViewData["Title"] = "Pharmacy Add";
+    Layout = "~/Views/Shared/_PharmacyLayout.cshtml";
+}
+
+<h2 class="mb-4">Add Medicine</h2>
+
+<form asp-action="SaveMedicine" method="post">
+    <input type="hidden" asp-for="MedicineId" />
+
+    <div class="mb-3">
+        <label asp-for="MedicineName"></label>
+        <input asp-for="MedicineName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="QuantityAvailable"></label>
+        <input asp-for="QuantityAvailable" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UnitPrice"></label>
+        <input asp-for="UnitPrice" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ExpiryDate"></label>
+        <input asp-for="ExpiryDate" class="form-control" type="date" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="PharmacyDashboard" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <script src="~/js/pharmacy.js"></script>
+}

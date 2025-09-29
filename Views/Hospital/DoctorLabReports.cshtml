@@ -1,0 +1,42 @@
+﻿@using HospitalManagementSystem.Models
+@{
+    ViewData["Title"] = "Lab Reports";
+    var doctor = ViewBag.Doctor as Doctor;
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+@section Styles {
+    
+    <link href="~/css/Staff/DoctorLabReports.css" rel="stylesheet" />
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary fw-bold mb-3">🧪 Lab Reports Viewer</h2>
+    <hr />
+
+    <!-- Hidden Doctor Email for JS -->
+    <input type="hidden" id="doctorEmail" value="@doctor?.User?.Email" />
+
+    <!-- Search Form -->
+    <div class="card mb-4">
+        <div class="card-header">🔍 Search Patient</div>
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <input type="text" id="patientSearchInput" class="form-control" placeholder="Enter Patient Name or ID" />
+                </div>
+                <div class="col-md-3">
+                    <button id="searchReportsBtn" class="btn btn-primary w-100">Search Reports</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="reportResults" class="mt-3"></div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/Staff/DoctorLabReports.js"></script>
+}

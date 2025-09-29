@@ -1,0 +1,41 @@
+﻿@model List<Medicine>
+@{
+    ViewData["Title"] = "Pharmacy Dashboard";
+
+    Layout = "~/Views/Shared/_PharmacyLayout.cshtml";
+
+}
+<h2 class="mb-4">Medicine Inventory</h2>
+<a class="btn btn-primary mb-3" asp-action="AddOrEditMedicine">Add New Medicine</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Price (₹)</th>
+            <th>Expiry</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var med in Model)
+        {
+            <tr>
+                <td>@med.MedicineName</td>
+
+                <td>@med.QuantityAvailable</td>
+                <td>₹@med.UnitPrice</td>
+                <td>@med.ExpiryDate.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-action="AddOrEditMedicine" asp-route-id="@med.MedicineId">Edit</a>
+                    <a class="btn btn-sm btn-danger" asp-action="DeleteMedicine" asp-route-id="@med.MedicineId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    <script src="~/js/pharmacy.js"></script>
+}
+    

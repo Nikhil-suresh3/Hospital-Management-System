@@ -1,0 +1,140 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Staff Login";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
+        min-height: 100vh;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .login-card {
+        max-width: 400px;
+        width: 100%;
+        padding: 35px 30px 30px 30px;
+        border-radius: 20px;
+        box-shadow: 0px 8px 24px rgba(33, 147, 176, 0.18), 0px 1.5px 8px rgba(0, 0, 0, 0.08);
+        background: white;
+        margin: 40px auto;
+        transition: box-shadow 0.3s;
+    }
+    
+    .login-card:hover {
+        box-shadow: 0px 12px 32px rgba(33, 147, 176, 0.28), 0px 2px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .login-card h3 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #2193b0;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .form-label {
+        color: #2193b0;
+        font-weight: 500;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #b2ebf2;
+        transition: border-color 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #2193b0;
+            box-shadow: 0 0 0 0.15rem rgba(33, 147, 176, 0.15);
+        }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        box-shadow: 0px 2px 8px rgba(33, 147, 176, 0.1);
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+            box-shadow: 0px 4px 16px rgba(33, 147, 176, 0.18);
+        }
+
+    .icon-user {
+        font-size: 2.5rem;
+        color: #2193b0;
+        display: block;
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
+    .validation-message {
+        font-size: 0.9rem;
+        color: #dc3545;
+        margin-top: 5px;
+    }
+</style>
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 100vh">
+        <div class="col-12 col-sm-8 col-md-6 col-lg-5">
+            <div class="login-card p-4 shadow rounded bg-light">
+                <span class="icon-user d-block text-center mb-3">
+                    <i class="fas fa-user-md fa-2x text-primary"></i>
+                </span>
+                <h3 class="text-center mb-4">Login Portal</h3>
+
+                <form asp-action="StaffLogin" method="post" novalidate>
+                    <!-- Role Selector -->
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Login As</label>
+                        <select class="form-select" id="role" name="role" required>
+                            <option value="Doctor">Doctor</option>
+                            <option value="Pharmacist">Pharmacist</option>
+                            <option value="Labtechnician">Lab Technician</option>
+                        </select>
+                    </div>
+
+                    <!-- Username Field -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label">User Email</label>
+                        <input type="email" class="form-control" id="username" name="username"
+                               placeholder="Enter your email" required />
+                    </div>
+
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                               placeholder="Enter password" required />
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+
+                    <!-- Success/Error Messages -->
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="text-success mt-3 fw-semibold text-center">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="text-danger mt-3 fw-semibold text-center">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/StaffLogin.js"></script>
+}

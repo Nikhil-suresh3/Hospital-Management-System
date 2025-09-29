@@ -1,0 +1,227 @@
+﻿/* Base layout */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: "Segoe UI", sans-serif;
+    background-color: #fdfaf6;
+}
+
+/* Sticky Navbar */
+.navbar {
+    background-color: #0077b6;
+    padding: 10px 0;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+.navbar-nav .nav-link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+.navbar-brand i {
+    font-size: 1.5rem;
+}
+
+/* Banner */
+.banner {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Section layout */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Doctor gallery */
+.doctor-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+    .doctor-gallery img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+    button:hover {
+        background-color: #005f8c;
+    }
+
+/* Headings and dividers */
+h2 {
+    text-align: center;
+    color: #1a237e;
+}
+
+hr {
+    width: 80px;
+    border: 2px solid #1a237e;
+    margin: 10px auto 30px;
+    border-top: 1px solid #dee2e6;
+    margin-top: 1rem;
+}
+
+/* Facility slider */
+.facility-slider {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.fcltyWrap {
+    text-align: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fcltyIcon img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.fcltyText {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Doctor image */
+.img-size {
+    height: 600px;
+}
+
+.doctor-height {
+    height: 600px;
+    width: 700px;
+    padding: 5px;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+
+/* Feature section */
+.feature-icon {
+    font-size: 2.5rem;
+}
+
+.feature-title {
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.feature-desc {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Footer */
+.footer {
+    background-color: #000000 !important;
+    color: white;
+    width: 100%;
+}
+
+.footer-heading {
+    color: white !important;
+    font-weight: bold;
+}
+
+.footer-link {
+    color: white !important;
+    text-decoration: none;
+}
+
+    .footer-link:hover {
+        color: #cceeff !important;
+        text-decoration: underline;
+    }
+
+.social-icons a {
+    color: white !important;
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+    .social-icons a:hover {
+        color: #cceeff !important;
+    }
+
+    
+
+@media (max-width: 768px) {
+    .footer .row > div {
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .doctor-gallery {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        margin-bottom: 10px;
+    }
+}

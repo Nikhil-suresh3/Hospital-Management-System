@@ -1,0 +1,105 @@
+﻿@using HospitalManagementSystem.Models
+@model Patient
+
+@{
+    ViewData["Title"] = "Patient History";
+    var user = Model?.User;
+    var appointments = Model?.Appointments;
+    var reports = Model?.LabReports;
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+@section Styles {
+   
+    <link href="~/css/Staff/PatientHistory.css" rel="stylesheet" />
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold mb-3">🧑‍⚕️ Patient History: @user?.Name</h2>
+    <hr />
+
+    <div class="row g-4">
+        <div class="col-lg-12">
+            <!-- Patient Info -->
+            <div class="card mb-4">
+                <div class="card-header">👤 Patient Details</div>
+                <div class="card-body">
+                    <div class="row mb-2">
+                        <div class="col-md-6"><strong>Name:</strong> @user?.Name</div>
+                        <div class="col-md-6"><strong>Email:</strong> @user?.Email</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-6"><strong>Contact:</strong> @user?.Contact</div>
+                        <div class="col-md-6"><strong>Gender:</strong> @user?.Gender</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-6"><strong>Date of Birth:</strong> @Model?.DateOfBirth.ToString("dd MMM yyyy")</div>
+                        <div class="col-md-6"><strong>Address:</strong> @Model?.Address</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointment History -->
+            <div class="card mb-4">
+                <div class="card-header">📅 Appointment History</div>
+                <div class="card-body">
+                    @if (appointments != null && appointments.Any())
+                    {
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Doctor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var appt in appointments.OrderByDescending(a => a.ScheduleDate))
+                                {
+                                    <tr>
+                                        <td>@appt.ScheduleDate.ToString("dd MMM yyyy")</td>
+                                        <td>@appt.ScheduleTime.ToString(@"hh\:mm")</td>
+                                        <td>Dr. @appt.Doctor?.User?.Name</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">No appointment records found.</div>
+                    }
+                </div>
+            </div>
+
+            <!-- Lab Reports -->
+            <div class="card mb-4">
+                <div class="card-header">🧪 Lab Reports</div>
+                <div class="card-body">
+                    @if (reports != null && reports.Any())
+                    {
+                        <ul class="list-group">
+                            @foreach (var report in reports.OrderByDescending(r => r.ReportId))
+                            {
+                                <li class="list-group-item">
+                                    <span>Report ID: @report.ReportId</span>
+                                    <span>Doctor: Dr. @report.Doctor?.User?.Name</span>
+                                    <span class="badge bg-success">Available</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">No lab reports available.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/Staff/PatientHistory.js"></script>
+}

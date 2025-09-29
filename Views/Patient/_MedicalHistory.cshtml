@@ -1,0 +1,79 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model HospitalManagementSystem.Models.Patient
+
+<h2 class="mb-4 text-info">🧪 Medical History</h2>
+<!-- Lab Reports -->
+<div class="card mb-4 p-4">
+    <h5 class="text-secondary">Lab Reports</h5>
+    <hr />
+    @if (Model.LabReports != null && Model.LabReports.Any())
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Report ID</th>
+                    <th>Doctor</th>
+                    <th>Report File</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var report in Model.LabReports)
+                {
+                    <tr>
+                        <td>@report.ReportId</td>
+                        <td>@report.Doctor?.User?.Name</td>
+                        <td>
+                            <a href="@Url.Content(report.ReportFile)" target="_blank" class="btn btn-sm btn-outline-primary">
+                                View Report
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No lab reports available.</p>
+    }
+</div>
+
+<!-- Appointment History -->
+<div class="card p-4">
+    <h5 class="text-secondary">Appointment History</h5>
+    <hr />
+    @if (Model.Appointments != null && Model.Appointments.Any())
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Appointments.OrderByDescending(a => a.ScheduleDate))
+                {
+                    <tr>
+                        <td>@appointment.ScheduleDate.ToShortDateString()</td>
+                        <td>
+                            @appointment.ScheduleTime.ToString(@"hh\:mm")
+                        </td>
+                        <td>@appointment.Doctor?.User?.Name</td>
+                        <td>@appointment.Department</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No past appointments available.</p>
+    }
+</div>

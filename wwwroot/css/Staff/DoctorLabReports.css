@@ -1,0 +1,32 @@
+﻿.card-header {
+    font-size: 1.1rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    font-weight: 600;
+}
+
+#reportResults .report-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+h2 {
+    color: #6dd5ed;
+}
+
+.report-card h5 {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.report-card .meta {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.btn-primary {
+    font-weight: 500;
+}

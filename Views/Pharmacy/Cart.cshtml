@@ -1,0 +1,154 @@
+﻿@model List<Medicine>
+@{
+    ViewData["Title"] = "Pharmacy Cart";
+    Layout = "~/Views/Shared/_PharmacyLayout.cshtml";
+}
+
+<h2 class="mb-3">Select Medicines</h2>
+
+<input type="text" id="searchInput" class="form-control mb-3" placeholder="Search medicine by name..." />
+
+<form asp-action="DispenseSelectedMedicines" method="post">
+    <table class="table table-bordered table-responsive" id="medicineTable">
+        <thead class="table-light">
+            <tr>
+                <th>Select</th>
+                <th>Name</th>
+                <th>Stock</th>
+                <th>Quantity</th>
+
+                <th>Price (₹)</th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var med in Model.Where(m => m.QuantityAvailable > 0))
+            {
+                <tr>
+                    <td>
+                        <input type="checkbox" name="selectedMedicineIds" value="@med.MedicineId"
+                               data-name="@med.MedicineName" data-price="@med.UnitPrice" class="medicine" />
+                    </td>
+                    <td>@med.MedicineName</td>
+                    <td>@med.QuantityAvailable</td>
+                    <td>
+                        <input type="number" name="quantities" class="form-control quantity-input"
+                               min="1" max="@med.QuantityAvailable" value="1"
+                               data-id="@med.MedicineId" data-price="@med.UnitPrice" />
+                    </td>
+                    <td>₹@med.UnitPrice</td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+    <div class="mb-3">
+        <label for="patientId" class="form-label">Select Patient</label>
+        <select name="patientId" id="patientId" class="form-select" required>
+            <option value="">-- Select Patient --</option>
+            @foreach (var p in ViewBag.Patients as List<Patient>)
+            {
+                <option value="@p.PatientId">@p.User.Name (@p.User.Email)</option>
+            }
+        </select>
+    </div>
+
+
+    <button type="button" id="generateBill" class="btn btn-success">Generate Bill</button>
+
+    <div class="mt-4" id="billSection" style="display: none">
+        <h4>Bill Summary</h4>
+        <ul id="billItems" class="list-group mb-3"></ul>
+        <h5>Total: ₹<span id="totalAmount">0</span></h5>
+        <button type="submit" class="btn btn-primary mt-3">Make Payment</button>
+    </div>
+
+    @* <div class="mt-4" id="paymentSection">
+        <h4>Select Payment Method</h4>
+        <div class="btn-group mb-3" role="group">
+            <button type="button" class="btn btn-outline-primary">Cash</button>
+            <button type="button" class="btn btn-outline-secondary">Card</button>
+            <button type="button" class="btn btn-outline-success">UPI</button>
+        </div>
+    </div> *@
+    <input type="hidden" name="paymentMethod" id="paymentMethod" value="Cash" />
+
+    <div class="btn-group mb-3" role="group">
+        <button type="button" class="btn btn-outline-primary payment-option" data-method="Cash">Cash</button>
+        <button type="button" class="btn btn-outline-secondary payment-option" data-method="Card">Card</button>
+        <button type="button" class="btn btn-outline-success payment-option" data-method="Upi">UPI</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/pharmacy.js"></script>
+    <script>
+        // document.getElementById("generateBill").addEventListener("click", function () {
+        //     const selected = document.querySelectorAll(".medicine:checked");
+        //     const billItems = document.getElementById("billItems");
+        //     const totalAmount = document.getElementById("totalAmount");
+        //     let total = 0;
+        //     billItems.innerHTML = "";
+
+        //     selected.forEach(item => {
+        //         const name = item.dataset.name;
+        //         const price = parseFloat(item.dataset.price);
+        //         total += price;
+
+        //         const li = document.createElement("li");
+        //         li.className = "list-group-item";
+        //         li.textContent = `${name} - ₹${price}`;
+        //         billItems.appendChild(li);
+        //     });
+
+        //     totalAmount.textContent = total.toFixed(2);
+        //     document.getElementById("billSection").style.display = "block";
+        // });
+
+            document.getElementById("generateBill").addEventListener("click", function () {
+            const selected = document.querySelectorAll(".medicine:checked");
+            const billItems = document.getElementById("billItems");
+            const totalAmount = document.getElementById("totalAmount");
+            let total = 0;
+            let hasError = false;
+            billItems.innerHTML = "";
+
+            selected.forEach(item => {
+                const medId = item.value;
+                const name = item.dataset.name;
+                const price = parseFloat(item.dataset.price);
+                const quantityInput = document.querySelector(`.quantity-input[data-id='${medId}']`);
+                const qty = parseInt(quantityInput.value);
+                const max = parseInt(quantityInput.getAttribute("max"));
+
+                // ✅ Validate quantity before generating bill
+                if (isNaN(qty) || qty < 1 || qty > max) {
+                    quantityInput.classList.add("is-invalid");
+                    quantityInput.setCustomValidity("Value must be between 1 and available stock.");
+                    hasError = true;
+                } else {
+                    quantityInput.classList.remove("is-invalid");
+                    quantityInput.setCustomValidity("");
+                    const lineTotal = price * qty;
+                    total += lineTotal;
+
+                    const li = document.createElement("li");
+                    li.className = "list-group-item";
+                    li.textContent = `${name} × ${qty} = ₹${lineTotal.toFixed(2)}`;
+                    billItems.appendChild(li);
+                }
+            });
+
+            if (hasError) {
+                alert("Please correct quantity values before generating the bill.");
+                document.getElementById("billSection").style.display = "none";
+                return;
+            }
+
+            totalAmount.textContent = total.toFixed(2);
+            document.getElementById("billSection").style.display = "block";
+        });
+        </script>
+
+   
+}

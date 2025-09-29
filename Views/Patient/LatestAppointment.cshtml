@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model HospitalManagementSystem.Models.Appointment
+
+@{
+    ViewData["Title"] = "Latest Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link href="~/css/PatientDashboard.css" rel="stylesheet" />
+}
+
+<div class="container mt-4">
+    <div class="card p-4">
+        <h2 class="text-info">🗓️ Latest Appointment Details</h2>
+        <hr />
+        @if (Model != null)
+        {
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Date:</strong> @Model.ScheduleDate.ToShortDateString()</li>
+                <li class="list-group-item"><strong>Time:</strong> @Model.ScheduleTime.ToString("hh:mm tt")</li>
+                <li class="list-group-item"><strong>Session:</strong> @Model.Session</li>
+                <li class="list-group-item"><strong>Doctor:</strong> @Model.Doctor?.User?.Name</li>
+                <li class="list-group-item"><strong>Department:</strong> @Model.Department</li>
+                <li class="list-group-item"><strong>Patient Name:</strong> @Model.PatientName</li>
+                <li class="list-group-item"><strong>Age:</strong> @Model.Age</li>
+                <li class="list-group-item"><strong>Gender:</strong> @Model.Gender</li>
+            </ul>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a href="@Url.Action("PatientDashboard", "Patient")" class="btn btn-outline-info">← Back to Dashboard</a>
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+            </div>
+        }
+        else
+        {
+            <p>No appointment found.</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/PatientDashboard.js"></script>
+}

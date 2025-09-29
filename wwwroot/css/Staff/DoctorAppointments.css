@@ -1,0 +1,23 @@
+﻿table th, table td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.btn-outline-primary {
+    font-weight: 500;
+    padding: 4px 12px;
+}
+h2 {
+    color: #6dd5ed;
+}
+
+.table-primary {
+    background-color: #e0f7fa;
+    color: #0077b6;
+}
+
+.alert-info {
+    background-color: #e0f7fa;
+    border-left: 4px solid #0077b6;
+    font-weight: 500;
+}

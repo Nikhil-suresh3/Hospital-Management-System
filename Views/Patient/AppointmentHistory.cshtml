@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model HospitalManagementSystem.Models.Patient
+
+@{
+    ViewData["Title"] = "Appointment History";
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+@section Styles {
+    <link href="~/css/PatientDashboard.css" rel="stylesheet" />
+}
+
+<div class="container mt-4">
+    <div class="card p-4">
+        <h2 class="text-info">📅 Appointment History</h2>
+        <hr />
+        @if (Model.Appointments.Any())
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var appt in Model.Appointments.OrderByDescending(a => a.ScheduleDate))
+                {
+                    <li class="list-group-item">
+                        <strong>Date:</strong> @appt.ScheduleDate.ToShortDateString() |
+                        <strong>Time:</strong> @appt.ScheduleTime.ToString("hh:mm tt") |
+                        <strong>Doctor:</strong> @appt.Doctor?.User?.Name |
+                        <strong>Department:</strong> @appt.Department
+                    </li>
+                }
+            </ul>
+            <div class="mt-4 d-flex justify-content-between">
+                <a href="@Url.Action("PatientDashboard", "Patient")" class="btn btn-outline-info">← Back to Dashboard</a>
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+            </div>
+        }
+        else
+        {
+            <p>No past appointments available.</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/PatientDashboard.js"></script>
+}

@@ -1,0 +1,25 @@
+﻿.card-header {
+    font-size: 1.1rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    font-weight: 600;
+}
+
+.table th, .table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.list-group-item {
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+h2 {
+    color: #6dd5ed;
+}
+.badge {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+}

@@ -1,0 +1,43 @@
+﻿@model HospitalManagementSystem.Models.Patient
+@{
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+    ViewData["Title"] = "Patient Dashboard";
+}
+
+@section Styles {
+    <link href="~/css/Patient/PatientDashboard.css" rel="stylesheet" />
+}
+
+<h2>Hi, <span id="patientName">@Model.User?.Name</span> 👋</h2>
+<hr />
+
+<!-- Latest Appointment -->
+<div class="card p-4 mb-4">
+    <h4>
+        🗓️ <a href="@Url.Action("LatestAppointment", "Patient")" class="text-decoration-none text-info fw-bold">
+            Latest Appointment
+        </a>
+    </h4>
+    @{
+        var appointment = Model.Appointments.OrderByDescending(a => a.ScheduleDate).FirstOrDefault();
+    }
+    @if (appointment != null)
+    {
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Date:</strong> @appointment.ScheduleDate.ToShortDateString()</li>
+            <li class="list-group-item">
+                <strong>Time:</strong> @appointment.ScheduleTime.ToString(@"hh\:mm")
+            </li>
+            <li class="list-group-item"><strong>Doctor:</strong> @appointment.Doctor?.User?.Name</li>
+            <li class="list-group-item"><strong>Department:</strong> @appointment.Department</li>
+        </ul>
+    }
+    else
+    {
+        <p>No upcoming appointments found.</p>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/PatientDashboard.js"></script>
+}

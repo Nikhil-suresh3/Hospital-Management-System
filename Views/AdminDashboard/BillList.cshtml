@@ -1,0 +1,38 @@
+﻿@model List<HospitalManagementSystem.Models.BillingSection>
+
+@{
+    ViewData["Title"] = "Billing Records";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.HideFooter = true;
+}
+
+<div class="container mt-4">
+    <h3>Billing Records</h3>
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Bill ID</th>
+                <th>Patient Name</th>
+                <th>Bill Type</th>
+                <th>Payment Method</th>
+                <th>Pay Status</th>
+                <th>Amount</th>
+                <th>Bill Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bill in Model)
+            {
+                <tr>
+                    <td>@bill.BillId</td>
+                    <td>@bill.Patient.User.Name</td>
+                    <td>@bill.BillType</td>
+                    <td>@bill.PaymentMethod</td>
+                    <td>@bill.PayStatus</td>
+                    <td>₹@bill.Amount.ToString("F2")</td>
+                    <td>@bill.BillDate.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,39 @@
+﻿@model HospitalManagementSystem.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Pharmacy Dashboard";
+
+    Layout = "~/Views/Shared/_PharmacyLayout.cshtml";
+
+}
+<h2 class="mb-4">Dashboard Overview</h2>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-header">Total Medicines Available</div>
+            <div class="card-body">
+                <h5 class="card-title">@Model.TotalMedicines</h5>
+                <p class="card-text">Current inventory across all categories.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger shadow">
+            <div class="card-header">Expiring Medicines</div>
+            <div class="card-body">
+                <h5 class="card-title"><span class="badge bg-warning text-dark">@Model.ExpiringSoonCount</span></h5>
+                <p class="card-text">Medicines expiring within 30 days.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow">
+            <div class="card-header">Patients Visited Today</div>
+            <div class="card-body">
+                <h5 class="card-title">@Model.PatientsVisitedToday</h5>
+                <p class="card-text">Total walk-ins and appointments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,55 @@
+﻿@model HospitalManagementSystem.Models.Doctor
+@{
+    var userId = Model?.UserId ?? 0;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<aside class="sidebar">
+    <h5 class="sidebar-title">Navigation</h5>
+    <hr />
+
+    <div class="sidebar-section">
+        <strong>Appointments</strong>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a href="@Url.Action("DoctorDashboard", "Hospital", new { userId })"
+                   class="nav-link @(currentAction == "DoctorDashboard" ? "active" : "")">
+                    Appointments Today
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="@Url.Action("DoctorAppointments", "Hospital", new { userId })"
+                   class="nav-link @(currentAction == "DoctorAppointments" ? "active" : "")">
+                    All Appointments
+                </a>
+            </li>
+        </ul>
+    </div>
+
+   
+
+
+    <div class="sidebar-section mt-3">
+        <strong>Lab Results</strong>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a href="@Url.Action("DoctorLabReports", "Hospital", new { userId })"
+                   class="nav-link @(currentAction == "DoctorLabReports" ? "active" : "")">
+                    View Lab Reports
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-section mt-3">
+        <strong>Profile</strong>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a href="@Url.Action("DoctorProfile", "Hospital", new { userId })"
+                   class="nav-link @(currentAction == "DoctorProfile" ? "active" : "")">
+                    Profile
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>

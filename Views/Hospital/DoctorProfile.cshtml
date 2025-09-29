@@ -1,0 +1,107 @@
+﻿@using HospitalManagementSystem.Models
+@model Doctor
+
+@{
+    ViewData["Title"] = "Doctor Profile";
+    var user = Model?.User;
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+@section Styles {
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/Staff/DoctorProfile.css" rel="stylesheet" />
+}
+
+<style>
+    .card-header {
+        font-size: 1.1rem;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+
+    .btn-success {
+        font-weight: 500;
+        padding: 10px;
+        font-size: 1rem;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="mb-3">Doctor Profile</h2>
+    <hr />
+
+    <!-- Profile Card -->
+    <!-- Profile Summary -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            Doctor Profile
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6"><strong>Name:</strong> Dr. @user?.Name</div>
+                <div class="col-md-6"><strong>Email:</strong> @user?.Email</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6"><strong>Contact:</strong> @user?.Contact</div>
+                <div class="col-md-6"><strong>Gender:</strong> @user?.Gender</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6"><strong>Role:</strong> @user?.Role</div>
+                <div class="col-md-6"><strong>Specialization:</strong> @Model?.Specialization</div>
+            </div>
+
+            <button id="toggleUpdateForm" class="btn btn-outline-primary mt-3">
+                Update Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Edit Form -->
+    <!-- Update Form -->
+    <div id="updateForm" class="card shadow-sm" style="display: none;">
+        <div class="card-header bg-light fw-bold">Edit Profile</div>
+        <div class="card-body">
+            <form asp-action="UpdateDoctorProfile" method="post">
+                <input type="hidden" asp-for="DoctorId" />
+                <input type="hidden" asp-for="UserId" />
+
+                <div class="mb-3">
+                    <label asp-for="User.Name" class="form-label">Name</label>
+                    <input asp-for="User.Name" class="form-control" />
+                    <span asp-validation-for="User.Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="User.Contact" class="form-label">Contact</label>
+                    <input asp-for="User.Contact" class="form-control" />
+                    <span asp-validation-for="User.Contact" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="User.PasswordHash" class="form-label">New Password</label>
+                    <input asp-for="User.PasswordHash" class="form-control" type="password" />
+                    <span asp-validation-for="User.PasswordHash" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("toggleUpdateForm").addEventListener("click", function () {
+            const form = document.getElementById("updateForm");
+            form.style.display = form.style.display === "none" ? "block" : "none";
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,0 +1,27 @@
+﻿@model List<DispenseLog>
+@{
+    ViewData["Title"] = "Dispense History";
+    Layout = "~/Views/Shared/_PharmacyLayout.cshtml";
+}
+
+<h2 class="mb-4">Dispensed Medicines Log</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Medicine</th>
+            <th>Pharmacist Name</th>
+            <th>Date & Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.MedicineName</td>
+                <td>@log.PharmacistName</td>
+                <td>@log.DispensedOn.ToString("g")</td>
+            </tr>
+        }
+    </tbody>
+</table>

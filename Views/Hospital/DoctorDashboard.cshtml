@@ -1,0 +1,62 @@
+﻿@using HospitalManagementSystem.Models
+@model (Doctor doctor, List<Appointment> appointmentsToday, List<LabReport> labReports)
+
+
+@{
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "Doctor Dashboard";
+}
+
+@section Styles {
+    <link href="~/css/Staff/DoctorDashboard.css" rel="stylesheet" />
+}
+
+<main class="flex-grow-1 p-4">
+    <div class="row g-4">
+        <div class="col-lg-12">
+            <div class="card p-4 mb-4">
+                <h2>Welcome, @Model.doctor.User?.Name </h2>
+                <hr />
+                <h4>Today's Appointments</h4>
+                <ul class="list-group list-group-flush">
+                    @if (Model.appointmentsToday != null && Model.appointmentsToday.Any())
+                    {
+                        foreach (var appt in Model.appointmentsToday)
+                        {
+                            <li class="list-group-item">
+                                <strong>@appt.ScheduleDate.ToString("dd MMM yyyy")</strong> at <strong>
+                                    @appt.ScheduleTime.ToString(@"hh\:mm")
+                                </strong> with <strong>@appt.Patient?.User?.Name</strong>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-muted">No appointments scheduled for today.</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="stats-box">
+                         Total Appointments Today: <span class="text-primary">@Model.appointmentsToday?.Count</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stats-box">
+                         Lab Reports Available: <span class="text-success">@Model.labReports?.Count</span>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div id="labReportSection" class="mt-4"></div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/Staff/DoctorDashboard.js"></script>
+}
