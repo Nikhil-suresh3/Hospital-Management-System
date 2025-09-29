@@ -185,7 +185,7 @@ namespace HospitalManagementSystem.Controllers
             await file.CopyToAsync(stream);
             //i need to update this line
 
-            //report.ReportFile = "/labreports/" + fileName;
+            report.ReportFile = "/labreports/" + fileName;
             report.UploadedOn = DateTime.Now;
 
             _context.LabReports.Add(report);
