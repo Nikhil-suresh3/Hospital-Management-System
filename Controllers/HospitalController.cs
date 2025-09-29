@@ -75,7 +75,7 @@ namespace CureHospital.Controllers
 
                 case "labtechnician":
                     TempData["LabTechUserId"] = matchedUser.UserId;
-                    return RedirectToAction("LabDashboard", "LabTechnician");
+                    return RedirectToAction("Dashboard", "LabReport");
 
                 default:
                     return RedirectToAction("Dashboard", new { role = matchedUser.Role });
@@ -275,8 +275,9 @@ namespace CureHospital.Controllers
                     patientName = r.Patient.User.Name,
                     testType = r.TestType,
                     doctorName = r.Doctor.User.Name,
-                    reportFile = r.ReportFile
+                    reportFileData = r.ReportFileData // ✅ correct property
                 })
+
                 .OrderByDescending(r => r.reportId)
                 .ToList();
 

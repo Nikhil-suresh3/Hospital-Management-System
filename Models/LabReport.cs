@@ -26,10 +26,10 @@ namespace CureHospital.Models
         [Display(Name = "Test Type")]
         public string TestType { get; set; } = string.Empty;
 
+       
         [Required]
-        [MaxLength(255)]
-        [Display(Name = "Report File Path")]
-        public string ReportFile { get; set; } = string.Empty;
+        [Display(Name = "Report File (PDF)")]
+        public byte[] ReportFileData { get; set; } = Array.Empty<byte>();
 
         [Required]
         [DataType(DataType.DateTime)]
@@ -41,6 +41,9 @@ namespace CureHospital.Models
 
         [ForeignKey(nameof(DoctorId))]
         public Doctor Doctor { get; set; } = null!;
+        [NotMapped]
+        public string? FileName { get; set; }
+
     }
 
 }

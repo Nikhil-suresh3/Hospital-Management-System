@@ -1,125 +1,4 @@
-﻿@* @{
-    Layout = null;
-}
-
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <title>@ViewData["Title"] - Lab Technician Portal</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
-    <link rel="stylesheet" href="~/css/lab.css" />
-</head>
-<body>
-    <div class="container-fluid">
-        <div class="row">
-            <!-- Sidebar -->
-            <nav class="col-md-3 col-lg-2 d-md-block bg-success sidebar text-white shadow">
-                <div class="position-sticky pt-3">
-                    <h4 class="text-center mb-4">Lab Technician</h4>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/LabReport/Dashboard">
-                                <i class="bi bi-clipboard-data"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/LabReport/Upload">
-                                <i class="bi bi-upload"></i> Upload Report
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/LabReport/History">
-                                <i class="bi bi-clock-history"></i> Dispense History
-                            </a>
-                        </li>
-
-                       
-                    </ul>
-                </div>
-            </nav>
-
-            <!-- Main Content -->
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
-                    <h2>@ViewData["Title"]</h2>
-                </div>
-
-                @RenderBody()
-            </main>
-        </div>
-    </div>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    @RenderSection("Scripts", required: false)
-</body>
-</html> *@
-@{
-    Layout = null;
-}
-
-@* <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <title>@ViewData["Title"] - Lab Technician Portal</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
-    <link rel="stylesheet" href="~/css/pharmacy.css" /> <!-- Reuse pharmacy styling -->
-</head>
-<body>
-    <div class="container-fluid">
-        <div class="row">
-            <!-- Sidebar -->
-            <nav class="col-md-3 col-lg-2 d-md-block bg-success sidebar text-white shadow">
-                <div class="position-sticky pt-3">
-                    <h4 class="text-center mb-4">Lab Technician</h4>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/LabReport/Dashboard">
-                                <i class="bi bi-clipboard-data"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/LabReport/Upload">
-                                <i class="bi bi-upload"></i> Upload Report
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/LabReport/History">
-                                <i class="bi bi-clock-history"></i> Dispense History
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="/Pharmacy/PharmacyDashboard">
-                                <i class="bi bi-arrow-left-circle"></i> Back to Pharmacy
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-
-            <!-- Main Content -->
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
-                    <h2>@ViewData["Title"]</h2>
-                </div>
-
-                @RenderBody()
-            </main>
-        </div>
-    </div>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    @RenderSection("Scripts", required: false)
-</body>
-</html> *@
-@{
-    Layout = null;
-}
+﻿
 
 <!DOCTYPE html>
 <html lang="en">
@@ -166,16 +45,19 @@
 </head>
 <body>
     <!-- Top Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" asp-controller="LabReport" asp-action="Dashboard">
                 <i class="bi bi-clipboard-data me-2"></i> Lab Technician Portal
             </a>
             <div class="d-flex ms-auto">
-                <button class="btn btn-outline-light" onclick="window.location.href='@Url.Action("LandingPage", "Hospital")'">
-                    Logout
-                </button>
+                <form asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-outline-light">
+                        Logout
+                    </button>
+                </form>
             </div>
+
         </div>
     </nav>
 

@@ -15,38 +15,7 @@ namespace CureHospital.Controllers
             _env = env;
         }
 
-        //public IActionResult Dashboard()
-        //{
-        //    var model = new LabDashboardViewModel
-        //    {
-        //        TotalReports = _context.LabReports.Count(),
-        //        ReportsToday = _context.LabReports.Count(r => r.UploadedOn.Date == DateTime.Today),
-        //        ReportTypes = _context.LabReports
-        //            .GroupBy(r => r.TestType)
-        //            .Select(g => new { Type = g.Key, Count = g.Count() })
-        //            .ToList()
-        //    };
-
-        //    return View("~/Views/LabReport/Dashboard.cshtml", model);
-        //}
-        //public IActionResult Dashboard()
-        //{
-        //    var model = new LabDashboardViewModel
-        //    {
-        //        TotalReports = _context.LabReports.Count(),
-        //        ReportsToday = _context.LabReports.Count(r => r.UploadedOn.Date == DateTime.Today),
-        //        ReportTypes = _context.LabReports
-        //            .GroupBy(r => r.TestType)
-        //            .Select(g => new ReportTypeSummary
-        //            {
-        //                Type = g.Key,
-        //                Count = g.Count()
-        //            })
-        //            .ToList()
-        //    };
-
-        //    return View("~/Views/LabReport/Dashboard.cshtml", model);
-        //}
+        // 📊 Dashboard View
         public IActionResult Dashboard()
         {
             var model = new LabDashboardViewModel
@@ -63,134 +32,69 @@ namespace CureHospital.Controllers
                     .ToList()
             };
 
-            ViewBag.Patients = _context.Patients.Include(p => p.User).ToList();
             ViewBag.Doctors = _context.Doctors.Include(d => d.User).ToList();
-            ViewBag.TestTypes = new List<string> { "Blood Test", "X-Ray", "MRI", "CT Scan", "ECG", "Urine Test" };
+            ViewBag.Patients = _context.Patients.Include(p => p.User).ToList();
+            ViewBag.TestTypes = new List<string>
+            {
+                "Blood Test", "X-Ray", "MRI", "CT Scan", "ECG", "Urine Test",
+                "Liver Function Test", "Thyroid Test", "COVID-19 Test"
+            };
 
             return View("~/Views/LabReport/Dashboard.cshtml", model);
         }
 
-
-
-        //[HttpGet]
-        //public IActionResult Upload()
-        //{
-        //    ViewBag.Patients = _context.Patients
-        //        .Include(p => p.User)
-        //        .Where(p => p.User.Role == "Patient")
-        //        .ToList();
-
-        //    ViewBag.Doctors = _context.Doctors
-        //        .Include(d => d.User)
-        //        .Where(d => d.User.Role == "Doctor")
-        //        .ToList();
-
-        //    return View("~/Views/LabReport/Upload.cshtml");
-        //}
-        [HttpGet]
-        //public IActionResult Upload()
-        //{
-        //    var patients = _context.Patients
-        //        .Include(p => p.User)
-        //        .Where(p => p.User.Role == "Patient")
-        //        .ToList();
-
-        //    ViewBag.Patients = patients;
-
-        //    var doctors = _context.Doctors
-        //        .Include(d => d.User)
-        //        .Where(d => d.User.Role == "Doctor")
-        //        .ToList();
-
-        //    ViewBag.Doctors = doctors;
-
-        //    return View("~/Views/LabReport/Upload.cshtml");
-        //}
+        // 📥 Upload Form
         [HttpGet]
         public IActionResult Upload()
         {
-            var patients = _context.Patients
-                .Include(p => p.User)
-                .Where(p => p.User.Role == "Patient")
-                .ToList();
-
-            ViewBag.Patients = patients;
-
-            var doctors = _context.Doctors
-                .Include(d => d.User)
-                .Where(d => d.User.Role == "Doctor")
-                .ToList();
-
-            ViewBag.Doctors = doctors;
-
+            ViewBag.Doctors = _context.Doctors.Include(d => d.User).ToList();
+            ViewBag.Patients = _context.Patients.Include(p => p.User).ToList();
             ViewBag.TestTypes = new List<string>
-    {
-        "Blood Test", "X-Ray", "MRI", "CT Scan", "ECG", "Urine Test"
-    };
+            {
+                "Blood Test", "X-Ray", "MRI", "CT Scan", "ECG", "Urine Test",
+                "Liver Function Test", "Thyroid Test", "COVID-19 Test"
+            };
 
             return View("~/Views/LabReport/Upload.cshtml");
         }
 
-
-        //[HttpPost]
-        //public async Task<IActionResult> Upload(LabReport report, IFormFile file)
-        //{
-        //    if (!ModelState.IsValid || file == null)
-        //        return View("~/Views/LabReport/Upload.cshtml", report);
-
-        //    var fileName = Path.GetFileName(file.FileName);
-        //    var path = Path.Combine(_env.WebRootPath, "labreports", fileName);
-
-        //    using (var stream = new FileStream(path, FileMode.Create))
-        //    {
-        //        await file.CopyToAsync(stream);
-        //    }
-
-        //    report.ReportFile = "/labreports/" + fileName;
-        //    report.UploadedOn = DateTime.Now;
-
-        //    _context.LabReports.Add(report);
-
-        //    var patientName = _context.Patients
-        //        .Include(p => p.User)
-        //        .First(p => p.PatientId == report.PatientId)
-        //        .User.Name;
-
-        //    var bill = new BillingSection
-        //    {
-        //        PatientId = report.PatientId,
-        //        PatientName = patientName,
-        //        BillType = BillType.Lab.ToString(),
-        //        PaymentMethod = "Cash",
-        //        PayStatus = PayStatus.Paid.ToString(),
-        //        Amount = 500,
-        //        BillDate = DateTime.Now
-        //    };
-
-        //    _context.BillingSections.Add(bill);
-        //    await _context.SaveChangesAsync();
-
-        //    return RedirectToAction("Dashboard");
-        //}
+        // 📤 Upload Handler (with patient search)
         [HttpPost]
-        public async Task<IActionResult> Upload(LabReport report, IFormFile file, string paymentMethod)
+        public async Task<IActionResult> Upload(int patientId, int doctorId, string testType, IFormFile file, string paymentMethod)
         {
-            if (!ModelState.IsValid || file == null)
+            if (patientId == 0 || doctorId == 0 || string.IsNullOrWhiteSpace(testType) || file == null)
+            {
+                TempData["Error"] = "Missing required fields.";
                 return RedirectToAction("Dashboard");
+            }
 
+            var patient = _context.Patients.Include(p => p.User).FirstOrDefault(p => p.PatientId == patientId);
+            var doctor = _context.Doctors.Include(d => d.User).FirstOrDefault(d => d.DoctorId == doctorId);
+
+            if (patient == null || doctor == null)
+            {
+                TempData["Error"] = "Invalid patient or doctor selection.";
+                return RedirectToAction("Dashboard");
+            }
+
+            using var memoryStream = new MemoryStream();
+            await file.CopyToAsync(memoryStream);
+            var fileBytes = memoryStream.ToArray();
             var fileName = Path.GetFileName(file.FileName);
-            var path = Path.Combine(_env.WebRootPath, "labreports", fileName);
 
-            using var stream = new FileStream(path, FileMode.Create);
-            await file.CopyToAsync(stream);
-            //i need to update this line
-
-            report.ReportFile = "/labreports/" + fileName;
-            report.UploadedOn = DateTime.Now;
+            var report = new LabReport
+            {
+                PatientId = patient.PatientId,
+                DoctorId = doctor.DoctorId,
+                TestType = testType,
+                ReportFileData = fileBytes,
+                FileName = fileName,
+                UploadedOn = DateTime.Now
+            };
 
             _context.LabReports.Add(report);
 
-            decimal amount = report.TestType switch
+            decimal amount = testType switch
             {
                 "Blood Test" => 500,
                 "X-Ray" => 800,
@@ -198,16 +102,16 @@ namespace CureHospital.Controllers
                 "CT Scan" => 1500,
                 "ECG" => 600,
                 "Urine Test" => 300,
+                "Liver Function Test" => 700,
+                "Thyroid Test" => 650,
+                "COVID-19 Test" => 900,
                 _ => 400
             };
 
-            var patientName = _context.Patients.Include(p => p.User)
-                .First(p => p.PatientId == report.PatientId).User.Name;
-
             var bill = new BillingSection
             {
-                PatientId = report.PatientId,
-                //PatientName = Appointment.patientName,
+                PatientId = patient.PatientId,
+                PatientName = patient.User.Name,
                 BillType = BillType.Lab.ToString(),
                 PaymentMethod = paymentMethod,
                 PayStatus = PayStatus.Paid.ToString(),
@@ -218,87 +122,47 @@ namespace CureHospital.Controllers
             _context.BillingSections.Add(bill);
             await _context.SaveChangesAsync();
 
+            TempData["Success"] = "Lab report uploaded and billed successfully.";
             return RedirectToAction("Dashboard");
         }
 
+
+        // 📜 History View
         public IActionResult History()
         {
             var history = _context.LabReports
-                .Include(r => r.Patient)
-                .ThenInclude(p => p.User)
+                .Include(r => r.Patient).ThenInclude(p => p.User)
+                .Include(r => r.Doctor).ThenInclude(d => d.User)
                 .OrderByDescending(r => r.UploadedOn)
                 .Select(r => new LabReportHistoryViewModel
                 {
+                    ReportId = r.ReportId,
                     PatientName = r.Patient.User.Name,
+                    DoctorName = r.Doctor.User.Name,
                     TestType = r.TestType,
-                    UploadedOn = r.UploadedOn
+                    UploadedOn = r.UploadedOn,
+                    FileName = r.FileName
                 })
                 .ToList();
 
             return View("~/Views/LabReport/History.cshtml", history);
         }
-        //[HttpGet]
-        //public IActionResult LabProfile()
-        //{
-        //    var userId = HttpContext.Session.GetInt32("UserId"); // or however you're tracking login
-        //    if (userId == null)
-        //        return RedirectToAction("LandingPage", "Hospital");
 
-        //    var technician = _context.Users.FirstOrDefault(u => u.UserId == userId);
-        //    if (technician == null)
-        //        return NotFound();
+        // 📥 Download PDF
+        public IActionResult Download(int id)
+        {
+            var report = _context.LabReports.FirstOrDefault(r => r.ReportId == id);
+            if (report == null || report.ReportFileData == null)
+                return NotFound();
 
-        //    return View("~/Views/LabReport/Profile.cshtml", technician);
-        //}
-        //public IActionResult Profile()
-        //{
-        //    var userId = HttpContext.Session.GetInt32("UserId");
-        //    if (userId == null)
-        //        return RedirectToAction("LandingPage", "Hospital");
-
-        //    var technician = _context.Users.FirstOrDefault(u => u.UserId == userId);
-        //    if (technician == null)
-        //        return NotFound();
-
-        //    return View("~/Views/LabReport/Profile.cshtml", technician);
-        //}
-
-
-        //[HttpPost]
-        //public async Task<IActionResult> LabProfile(User updatedUser)
-        //{
-        //    var user = await _context.Users.FindAsync(updatedUser.UserId);
-        //    if (user == null)
-        //        return NotFound();
-
-        //    user.Name = updatedUser.Name;
-        //    user.Email = updatedUser.Email;
-        //    user.Phone = updatedUser.Phone;
-        //    user.Address = updatedUser.Address;
-
-        //    await _context.SaveChangesAsync();
-        //    ViewBag.Message = "Profile updated successfully!";
-        //    return View("~/Views/LabReport/Profile.cshtml", user);
-        //}
-        //[HttpPost]
-        //public async Task<IActionResult> LabProfile(User updatedUser)
-        //{
-        //    var user = await _context.Users.FindAsync(updatedUser.UserId);
-        //    if (user == null)
-        //        return NotFound();
-
-        //    user.Name = updatedUser.Name;
-        //    user.Email = updatedUser.Email;
-        //    user.Contact = updatedUser.Contact;
-        //    user.Gender = updatedUser.Gender;
-
-        //    await _context.SaveChangesAsync();
-        //    ViewBag.Message = "Profile updated successfully!";
-        //    return View("~/Views/LabReport/Profile.cshtml", user);
-        //}
-
-
-
+            return File(report.ReportFileData, "application/pdf", report.FileName ?? "LabReport.pdf");
+        }
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            TempData.Clear(); // Clears success/error messages
+                              // Optionally clear session or authentication here
+            return RedirectToAction("StaffLogin","Hospital");
+        }
     }
 }
-

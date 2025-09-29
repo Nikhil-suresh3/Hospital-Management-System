@@ -1,57 +1,42 @@
-﻿@* @model List<LabReportHistoryViewModel>
+﻿@model List<LabReportHistoryViewModel>
 @{
-    ViewData["Title"] = "Dispense History";
-    Layout = "~/Views/Shared/_LabLayout.cshtml";
-} *@
-
-
-
-@* <table class="table table-bordered table-striped">
-    <thead class="table-success">
-        <tr>
-            <th>Patient Name</th>
-            <th>Test Type</th>
-            <th>Date & Time</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.PatientName</td>
-                <td>@item.TestType</td>
-                <td>@item.UploadedOn.ToString("dd-MM-yyyy hh:mm tt")</td>
-            </tr>
-        }
-    </tbody>
-</table> *@
-@model List<LabReportHistoryViewModel>
-@{
-    ViewData["Title"] = "Dispense History";
+    ViewData["Title"] = "Lab Report History";
     Layout = "~/Views/Shared/_LabLayout.cshtml";
 }
 
-<h2 class="mb-4">Dispense History</h2>
+<h2 class="mb-4">Lab Report History</h2>
 
-<table class="table table-bordered table-striped">
-    <thead class="table-success">
-        <tr>
-            <th>Patient Name</th>
-            <th>Test Type</th>
-            <th>Date & Time</th>
-            <th>Report</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
+@if (Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
             <tr>
-                <td>@item.PatientName</td>
-                <td>@item.TestType</td>
-                <td>@item.UploadedOn.ToString("dd-MM-yyyy hh:mm tt")</td>
-                <td><a href="@item.ReportFile" target="_blank" class="btn btn-sm btn-outline-primary">View PDF</a></td>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Test Type</th>
+                <th>Uploaded On</th>
+                <th>File</th>
             </tr>
-        }
-    </tbody>
-</table>
-
+        </thead>
+        <tbody>
+            @foreach (var report in Model)
+            {
+                <tr>
+                    <td>@report.PatientName</td>
+                    <td>@report.DoctorName</td>
+                    <td>@report.TestType</td>
+                    <td>@report.UploadedOn.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td>
+                        <a asp-action="Download" asp-route-id="@report.ReportId" class="btn btn-sm btn-outline-primary">
+                            @report.FileName
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No lab reports found.</div>
+}
