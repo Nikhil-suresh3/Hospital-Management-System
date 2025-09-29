@@ -1,0 +1,94 @@
+﻿/*.sidebar {
+    min-height: 100vh;
+    padding: 1rem;
+    background-color: #198754;*/ /* Bootstrap success */
+/*}
+
+    .sidebar .nav-link:hover {
+        background-color: #157347;
+        border-radius: 5px;
+    }*/
+/*.hidden {
+    display: none !important;
+}
+
+.sidebar {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding-top: 20px;
+    border-right: 2px solid #ffffff33;
+}
+
+    .sidebar a {
+        color: white;
+        text-decoration: none;
+        padding: 12px 20px;
+        display: block;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+    }
+
+        .sidebar a:hover {
+            background-color: #3699ff;
+        }
+*/
+/*body {
+    overflow-x: hidden;
+    background-color: #f0f4ff;
+}
+
+.navbar {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);*/ /* subtle elevation */
+
+    /*z-index: 1000;
+}
+
+.sidebar {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding-top: 20px;
+    border-right: 2px solid #ffffff33;*/ /* soft white border for contrast */
+/*}
+
+    .sidebar a {
+        color: white;
+        text-decoration: none;
+        padding: 12px 20px;
+        display: block;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+    }
+
+        .sidebar a:hover {
+            background-color: #3699ff;
+        }
+
+.hidden {
+    display: none;
+}
+
+#paymentSection,
+#scanner {
+    display: none;
+}
+
+    #scanner img {
+        width: 200px;
+    }*/
+/*.sidebar {
+    min-height: 100vh;
+    padding: 1rem;
+    background-color: #198754;*/ /* Bootstrap success */
+/*}
+
+    .sidebar .nav-link:hover {
+        background-color: #157347;
+        border-radius: 5px;
+    }
+
+    .sidebar .nav-link.active {
+        background-color: #145c32;
+        font-weight: bold;
+    }*/
