@@ -133,6 +133,7 @@ namespace CureHospital.Controllers
         }
 
 
+        [HttpGet]
         public IActionResult DoctorLabReports(int userId, string searchName, string testType)
         {
             var doctor = GetDoctorByUserId(userId);
@@ -140,30 +141,27 @@ namespace CureHospital.Controllers
 
             var reports = _context.LabReports
                 .Include(r => r.Patient).ThenInclude(p => p.User)
+                .Include(r => r.Doctor).ThenInclude(d => d.User)
                 .Where(r => r.DoctorId == doctor.DoctorId);
 
-            // 🔍 Search by patient name or ID
             if (!string.IsNullOrWhiteSpace(searchName))
             {
                 if (int.TryParse(searchName, out int patientId))
-                {
                     reports = reports.Where(r => r.PatientId == patientId);
-                }
                 else
-                {
                     reports = reports.Where(r => r.Patient.User.Name.Contains(searchName));
-                }
             }
 
-            // 🔍 Filter by test type
             if (!string.IsNullOrWhiteSpace(testType))
-            {
                 reports = reports.Where(r => r.TestType.Contains(testType));
-            }
 
             ViewBag.Doctor = doctor;
+            ViewBag.SearchName = searchName;
+            ViewBag.TestType = testType;
+
             return View(reports.OrderByDescending(r => r.ReportId).ToList());
         }
+
 
 
         public IActionResult PatientHistory(int patientId, int userId)
@@ -248,41 +246,53 @@ namespace CureHospital.Controllers
             _context.SaveChanges();
             return RedirectToAction("DoctorProfile", new { userId = doctor.UserId });
         }
+       
+
         [HttpPost]
-        public IActionResult FetchLabReports(string query, string doctorEmail)
+        public JsonResult FetchLabReports(string query, string doctorEmail)
         {
-            // Step 1: Find the doctor by email
-            var doctor = _context.Doctors
-                .Include(d => d.User)
+            var doctor = _context.Doctors.Include(d => d.User)
                 .FirstOrDefault(d => d.User.Email == doctorEmail);
 
             if (doctor == null)
-                return Json(new { success = false, message = "Doctor not found." });
+                return Json(new { success = false });
 
-            // Step 2: Filter lab reports for this doctor
             var reports = _context.LabReports
                 .Include(r => r.Patient).ThenInclude(p => p.User)
-                .Include(r => r.Doctor).ThenInclude(d => d.User)
-                .Where(r => r.DoctorId == doctor.DoctorId &&
-                    (
-                        r.Patient.User.Name.Contains(query) ||
-                        r.Patient.User.Email.Contains(query) ||
-                        r.PatientId.ToString() == query
-                    ))
+                .Where(r => r.DoctorId == doctor.DoctorId);
+
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                if (int.TryParse(query, out int patientId))
+                    reports = reports.Where(r => r.PatientId == patientId);
+                else
+                    reports = reports.Where(r => r.Patient.User.Name.Contains(query));
+            }
+
+            var result = reports.OrderByDescending(r => r.ReportId)
                 .Select(r => new
                 {
                     reportId = r.ReportId,
                     patientName = r.Patient.User.Name,
                     testType = r.TestType,
                     doctorName = r.Doctor.User.Name,
-                    reportFileData = r.ReportFileData // ✅ correct property
-                })
+                    fileLink = $"/Hospital/ViewLabReport?reportId={r.ReportId}"
+                }).ToList();
 
-                .OrderByDescending(r => r.reportId)
-                .ToList();
+            return Json(new { success = true, reports = result });
+        }
 
-            // Step 3: Return results
-            return Json(new { success = true, reports });
+        public FileResult ViewLabReport(int reportId)
+        {
+            var report = _context.LabReports
+                .Include(r => r.Patient).Include(r => r.Doctor)
+                .FirstOrDefault(r => r.ReportId == reportId);
+
+            if (report == null || report.ReportFileData == null || report.ReportFileData.Length == 0)
+                return File(Array.Empty<byte>(), "application/pdf", "ReportNotFound.pdf");
+
+            var fileName = report.FileName ?? $"LabReport_{report.ReportId}.pdf";
+            return File(report.ReportFileData, "application/pdf", fileName);
         }
 
         [HttpPost]
