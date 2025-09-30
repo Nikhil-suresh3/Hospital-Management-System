@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Text;
 using CureHospital.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -22,46 +21,52 @@ namespace CureHospital.Controllers
         {
             ViewBag.HideHeader = true;
             ViewBag.HideFooter = true;
-            return View();
+            return View(new PatientRegistrationViewModel());
         }
 
         // POST: Patient/Registration
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Register(Patient model, string fullName)
+        public IActionResult Register(PatientRegistrationViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                if (_context.Users.Any(u => u.Email == model.User.Email))
-                {
-                    ModelState.AddModelError("Email", "Email is already registered.");
-                    ViewData["fullName"] = fullName;
-                    return View("PatientRegistration", model);
-                }
-
-                var user = new User
-                {
-                    Email = model.User.Email,
-                    Name = fullName,
-                    Gender = model.User.Gender,
-                    PasswordHash = model.Password, // Plain text password (not secure)
-                    Role = UserRole.Patient.ToString()
-                };
-
-                _context.Users.Add(user);
-                _context.SaveChanges();
-
-                model.UserId = user.UserId;
-                _context.Patients.Add(model);
-                _context.SaveChanges();
-
-                TempData["SuccessMessage"] = "Registration successful!";
-                return RedirectToAction("PatientLogin");
+                TempData["ErrorMessage"] = "Please correct the errors and try again.";
+                return View("PatientRegistration", model);
             }
 
-            TempData["ErrorMessage"] = "Please correct the errors and try again.";
-            ViewData["fullName"] = fullName;
-            return View("PatientRegistration", model);
+            if (_context.Users.Any(u => u.Email == model.Email))
+            {
+                ModelState.AddModelError("Email", "Email is already registered.");
+                TempData["ErrorMessage"] = "Please correct the errors and try again.";
+                return View("PatientRegistration", model);
+            }
+
+            var user = new User
+            {
+                Name = model.FullName,
+                Email = model.Email,
+                Gender = model.Gender,
+                Contact = model.Contact,
+                PasswordHash = model.Password, // ⚠️ Plain text for local use
+                Role = UserRole.Patient.ToString()
+            };
+
+            _context.Users.Add(user);
+            _context.SaveChanges();
+
+            var patient = new Patient
+            {
+                UserId = user.UserId,
+                Address = model.Address,
+                DateOfBirth = model.DateOfBirth
+            };
+
+            _context.Patients.Add(patient);
+            _context.SaveChanges();
+
+            TempData["SuccessMessage"] = "Registration successful!";
+            return RedirectToAction("PatientLogin");
         }
 
         // GET: Patient/Login
@@ -100,9 +105,7 @@ namespace CureHospital.Controllers
         {
             var email = HttpContext.Session.GetString("PatientEmail");
             if (string.IsNullOrEmpty(email))
-            {
                 return RedirectToAction("PatientLogin");
-            }
 
             var patient = _context.Patients
                 .Include(p => p.User)
@@ -113,35 +116,31 @@ namespace CureHospital.Controllers
                 .FirstOrDefault(p => p.User.Email == email);
 
             if (patient == null)
-            {
                 return RedirectToAction("PatientLogin");
-            }
 
             return View(patient);
-     
         }
+
         [HttpGet]
         public IActionResult LatestAppointment()
         {
             var email = HttpContext.Session.GetString("PatientEmail");
             if (string.IsNullOrEmpty(email))
-            {
                 return RedirectToAction("PatientLogin");
-            }
 
             var patient = _context.Patients
-                .Include(p => p.Appointments)
-                .ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
+                .Include(p => p.Appointments).ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
                 .FirstOrDefault(p => p.User.Email == email);
 
-            var latestAppointment = patient?.Appointments
+            if (patient == null)
+                return RedirectToAction("PatientLogin");
+
+            var latestAppointment = patient.Appointments
                 .OrderByDescending(a => a.ScheduleDate)
                 .FirstOrDefault();
 
             return View(latestAppointment);
         }
-        
-        
 
         [HttpGet]
         public IActionResult LabReports()
@@ -166,8 +165,7 @@ namespace CureHospital.Controllers
 
             var patient = _context.Patients
                 .Include(p => p.LabReports)
-                .Include(p => p.Appointments)
-                .ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
+                .Include(p => p.Appointments).ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
                 .FirstOrDefault(p => p.User.Email == email);
 
             return PartialView(patient);
@@ -178,28 +176,25 @@ namespace CureHospital.Controllers
         {
             var email = HttpContext.Session.GetString("PatientEmail");
             if (string.IsNullOrEmpty(email))
-            {
                 return RedirectToAction("PatientLogin");
-            }
 
             var patient = _context.Patients
                 .Include(p => p.User)
                 .FirstOrDefault(p => p.User.Email == email);
 
             if (patient == null)
-            {
                 return RedirectToAction("PatientLogin");
-            }
 
-            return PartialView(patient);
+            return PartialView("_PatientProfile", patient);
         }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult UpdateProfile(Patient updatedPatient)
         {
             if (!ModelState.IsValid)
             {
-                TempData["ErrorMessage"] = "Invalid input. Please correct the errors.";
+                TempData["ErrorMessage"] = "Details Updated";
                 return PartialView("_PatientProfile", updatedPatient);
             }
 
@@ -213,21 +208,15 @@ namespace CureHospital.Controllers
                 return RedirectToAction("PatientLogin");
             }
 
-            // Update Patient fields
+            existingPatient.User.Name = updatedPatient.User.Name;
             existingPatient.User.Contact = updatedPatient.User.Contact;
-            existingPatient.Address = updatedPatient.Address;
             existingPatient.User.Gender = updatedPatient.User.Gender;
+            existingPatient.Address = updatedPatient.Address;
             existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
 
-            // Update User fields
-            if (updatedPatient.User != null)
+            if (!string.IsNullOrEmpty(updatedPatient.User.PasswordHash))
             {
-                existingPatient.User.Name = updatedPatient.User.Name;
-
-                if (!string.IsNullOrEmpty(updatedPatient.User.PasswordHash))
-                {
-                    existingPatient.User.PasswordHash = updatedPatient.User.PasswordHash; // Consider hashing
-                }
+                existingPatient.User.PasswordHash = updatedPatient.User.PasswordHash;
             }
 
             _context.SaveChanges();
@@ -235,42 +224,35 @@ namespace CureHospital.Controllers
             return PartialView("_PatientProfile", existingPatient);
         }
 
-
-
-
-
-
         [HttpGet]
-public IActionResult PatientProfilePartial()
-{
-    var email = HttpContext.Session.GetString("PatientEmail");
-    if (string.IsNullOrEmpty(email))
-        return RedirectToAction("PatientLogin");
+        public IActionResult PatientProfilePartial()
+        {
+            var email = HttpContext.Session.GetString("PatientEmail");
+            if (string.IsNullOrEmpty(email))
+                return RedirectToAction("PatientLogin");
 
-    var patient = _context.Patients
-        .Include(p => p.User)
-        .FirstOrDefault(p => p.User.Email == email);
+            var patient = _context.Patients
+                .Include(p => p.User)
+                .FirstOrDefault(p => p.User.Email == email);
+
             return PartialView("_PatientProfile", patient);
-
         }
 
-
         [HttpGet]
-public IActionResult MedicalHistoryPartial()
-{
-    var email = HttpContext.Session.GetString("PatientEmail");
-    if (string.IsNullOrEmpty(email))
-        return RedirectToAction("PatientLogin");
+        public IActionResult MedicalHistoryPartial()
+        {
+            var email = HttpContext.Session.GetString("PatientEmail");
+            if (string.IsNullOrEmpty(email))
+                return RedirectToAction("PatientLogin");
 
-    var patient = _context.Patients
-        .Include(p => p.LabReports)
-        .Include(p => p.Appointments).ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
-        .FirstOrDefault(p => p.User.Email == email);
+            var patient = _context.Patients
+                .Include(p => p.LabReports)
+                .Include(p => p.Appointments).ThenInclude(a => a.Doctor).ThenInclude(d => d.User)
+                .FirstOrDefault(p => p.User.Email == email);
 
-    return PartialView("_MedicalHistory", patient);
-}
-        //
-        // GET: Patient/Logout
+            return PartialView("_MedicalHistory", patient);
+        }
+
         [HttpGet]
         public IActionResult Logout()
         {

@@ -74,8 +74,8 @@ namespace CureHospital.Controllers
         // 💾 Save Medicine
         [HttpPost]
         public IActionResult SaveMedicine(Medicine medicine)
-        {            
-            if (ModelState.IsValid)
+        {
+            if (!ModelState.IsValid)
                 return View("~/Views/Pharmacy/AddOrEditMedicine.cshtml", medicine);
 
             if (medicine.MedicineId == 0)
@@ -135,58 +135,114 @@ namespace CureHospital.Controllers
         {
             return View("~/Views/Pharmacy/PharmacyProfile.cshtml");
         }
-        
 
+
+        [HttpPost]
+        //public IActionResult DispenseSelectedMedicines(int patientId, int[] selectedMedicineIds, int[] quantities, string paymentMethod)
+        //{
+        //    var patient = _context.Patients.Include(p => p.User).FirstOrDefault(p => p.PatientId == patientId);
+        //    if (patient == null)
+        //        return BadRequest("Patient not found.");
+
+        //    decimal totalAmount = 0;
+
+
+        //    for (int i = 0; i < selectedMedicineIds.Length; i++)
+        //    {
+        //        var id = selectedMedicineIds[i];
+        //        var qty = quantities[i]; // ✅ Make sure this matches the medicine ID
+
+        //        var med = _context.Medicines.Find(id);
+
+        //        if (med != null && med.QuantityAvailable >= qty)
+        //        {
+        //            med.QuantityAvailable -= qty;
+        //            totalAmount += med.UnitPrice * qty;
+
+        //            var log = new DispenseLog
+        //            {
+        //                MedicineName = med.MedicineName,
+        //                PharmacistName ="pharmacist",
+        //                DispensedOn = DateTime.Now
+        //            };
+
+        //            _context.DispenseLogs.Add(log);
+        //        }
+        //    }
+
+
+        //    var bill = new BillingSection
+        //    {
+        //        PatientId = patient.PatientId,
+        //        PatientName = patient.User?.Name ?? "Unknown",
+        //        BillType = BillType.Pharmacy.ToString(),
+        //        PaymentMethod = paymentMethod,
+        //        PayStatus = PayStatus.Paid.ToString(),
+        //        Amount = totalAmount,
+        //        BillDate = DateTime.Now
+        //    };
+
+        //    _context.BillingSections.Add(bill);
+        //    _context.SaveChanges();
+
+        //    return RedirectToAction("DispenseHistory");
+        //}
         [HttpPost]
         public IActionResult DispenseSelectedMedicines(int patientId, int[] selectedMedicineIds, int[] quantities, string paymentMethod)
         {
-            var patient = _context.Patients.Include(p => p.User).FirstOrDefault(p => p.PatientId == patientId);
-            if (patient == null)
-                return BadRequest("Patient not found.");
-
-            decimal totalAmount = 0;
-
-            
-            for (int i = 0; i < selectedMedicineIds.Length; i++)
+            try
             {
-                var id = selectedMedicineIds[i];
-                var qty = quantities[i]; // ✅ Make sure this matches the medicine ID
+                var patient = _context.Patients.Include(p => p.User).FirstOrDefault(p => p.PatientId == patientId);
+                if (patient == null)
+                    return Json(new { success = false, message = "Patient not found." });
 
-                var med = _context.Medicines.Find(id);
+                decimal totalAmount = 0;
 
-                if (med != null && med.QuantityAvailable >= qty)
+                for (int i = 0; i < selectedMedicineIds.Length; i++)
                 {
-                    med.QuantityAvailable -= qty;
-                    totalAmount += med.UnitPrice * qty;
+                    var id = selectedMedicineIds[i];
+                    var qty = quantities[i];
+                    var med = _context.Medicines.Find(id);
 
-                    var log = new DispenseLog
+                    if (med != null && med.QuantityAvailable >= qty)
                     {
-                        MedicineName = med.MedicineName,
-                        PharmacistName ="pharmacist",
-                        DispensedOn = DateTime.Now
-                    };
+                        med.QuantityAvailable -= qty;
+                        totalAmount += med.UnitPrice * qty;
 
-                    _context.DispenseLogs.Add(log);
+                        var log = new DispenseLog
+                        {
+                            MedicineName = med.MedicineName,
+                            PharmacistName = "pharmacist",
+                            DispensedOn = DateTime.Now
+                        };
+
+                        _context.DispenseLogs.Add(log);
+                        _context.Medicines.Update(med); // ✅ Ensure update
+                    }
                 }
+
+                var bill = new BillingSection
+                {
+                    PatientId = patient.PatientId,
+                    PatientName = patient.User?.Name ?? "Unknown",
+                    BillType = BillType.Pharmacy.ToString(),
+                    PaymentMethod = paymentMethod,
+                    PayStatus = PayStatus.Paid.ToString(),
+                    Amount = totalAmount,
+                    BillDate = DateTime.Now
+                };
+
+                _context.BillingSections.Add(bill);
+                _context.SaveChanges();
+
+                return Json(new { success = true, message = "Payment successful!" });
             }
-
-
-            var bill = new BillingSection
+            catch (Exception ex)
             {
-                PatientId = patient.PatientId,
-                PatientName = patient.User?.Name ?? "Unknown",
-                BillType = BillType.Pharmacy.ToString(),
-                PaymentMethod = paymentMethod,
-                PayStatus = PayStatus.Paid.ToString(),
-                Amount = totalAmount,
-                BillDate = DateTime.Now
-            };
-
-            _context.BillingSections.Add(bill);
-            _context.SaveChanges();
-
-            return RedirectToAction("DispenseHistory");
+                return Json(new { success = false, message = "Payment failed. Please try again." });
+            }
         }
+
 
 
 
