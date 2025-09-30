@@ -44,17 +44,16 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link load-section" data-url="@Url.Action("MedicalHistoryPartial", "Patient")">
+                        <a href="#" class="nav-link load-section @(currentAction == "MedicalHistoryPartial" ? "active" : "")"
+                           data-url="@Url.Action("MedicalHistoryPartial", "Patient")">
                             🧪 Medical History
                         </a>
                     </li>
                     <li class="nav-item">
-                        
-                        <a href="#" class="nav-link load-section" data-url="@Url.Action("PatientProfilePartial", "Patient")">
+                        <a href="#" class="nav-link load-section @(currentAction == "PatientProfilePartial" ? "active" : "")"
+                           data-url="@Url.Action("PatientProfilePartial", "Patient")">
                             👤 Profile
                         </a>
-
-
                     </li>
                     <li class="nav-item">
                         <a href="@Url.Action("Logout", "Patient")" class="nav-link">
@@ -71,7 +70,11 @@
         </div>
     </div>
 
+    <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
     <script>
         $(document).ready(function () {
             $('.load-section').click(function (e) {
@@ -81,6 +84,7 @@
             });
         });
     </script>
+
     @RenderSection("Scripts", required: false)
 </body>
 </html>

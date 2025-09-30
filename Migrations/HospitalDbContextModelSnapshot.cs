@@ -93,9 +93,11 @@ namespace CureHospital.Migrations
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
 
+
                     b.Property<string>("PatientName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
 
                     b.Property<string>("PayStatus")
                         .IsRequired()
@@ -170,9 +172,15 @@ namespace CureHospital.Migrations
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
 
+
                     b.Property<byte[]>("ReportFileData")
                         .IsRequired()
                         .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("ReportFile")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("TestType")
                         .IsRequired()
@@ -207,7 +215,11 @@ namespace CureHospital.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+
                     b.Property<int?>("PatientId")
+
+                    b.Property<int>("PatientId")
+
                         .HasColumnType("int");
 
                     b.Property<int>("QuantityAvailable")
@@ -358,9 +370,19 @@ namespace CureHospital.Migrations
 
             modelBuilder.Entity("CureHospital.Models.Medicine", b =>
                 {
+
                     b.HasOne("CureHospital.Models.Patient", null)
                         .WithMany("Medicines")
                         .HasForeignKey("PatientId");
+
+                    b.HasOne("CureHospital.Models.Patient", "Patient")
+                        .WithMany("Medicines")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
+
                 });
 
             modelBuilder.Entity("CureHospital.Models.Patient", b =>
