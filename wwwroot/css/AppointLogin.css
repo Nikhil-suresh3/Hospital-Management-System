@@ -1,0 +1,12 @@
+﻿body {
+    background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.login-card {
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0, 190, 237, 0.18);
+}
