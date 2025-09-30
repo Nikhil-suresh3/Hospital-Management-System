@@ -60,70 +60,137 @@ namespace CureHospital.Controllers
 
         // 📤 Upload Handler (with patient search)
         [HttpPost]
+        //public async Task<IActionResult> Upload(int patientId, int doctorId, string testType, IFormFile file, string paymentMethod)
+        //{
+        //    if (patientId == 0 || doctorId == 0 || string.IsNullOrWhiteSpace(testType) || file == null)
+        //    {
+        //        TempData["Error"] = "Missing required fields.";
+        //        return RedirectToAction("Dashboard");
+        //    }
+
+        //    var patient = _context.Patients.Include(p => p.User).FirstOrDefault(p => p.PatientId == patientId);
+        //    var doctor = _context.Doctors.Include(d => d.User).FirstOrDefault(d => d.DoctorId == doctorId);
+
+        //    if (patient == null || doctor == null)
+        //    {
+        //        TempData["Error"] = "Invalid patient or doctor selection.";
+        //        return RedirectToAction("Dashboard");
+        //    }
+
+        //    using var memoryStream = new MemoryStream();
+        //    await file.CopyToAsync(memoryStream);
+        //    var fileBytes = memoryStream.ToArray();
+        //    var fileName = Path.GetFileName(file.FileName);
+
+        //    var report = new LabReport
+        //    {
+        //        PatientId = patient.PatientId,
+        //        DoctorId = doctor.DoctorId,
+        //        TestType = testType,
+        //        ReportFileData = fileBytes,
+        //        FileName = fileName,
+        //        UploadedOn = DateTime.Now
+        //    };
+
+        //    _context.LabReports.Add(report);
+
+        //    decimal amount = testType switch
+        //    {
+        //        "Blood Test" => 500,
+        //        "X-Ray" => 800,
+        //        "MRI" => 2000,
+        //        "CT Scan" => 1500,
+        //        "ECG" => 600,
+        //        "Urine Test" => 300,
+        //        "Liver Function Test" => 700,
+        //        "Thyroid Test" => 650,
+        //        "COVID-19 Test" => 900,
+        //        _ => 400
+        //    };
+
+        //    var bill = new BillingSection
+        //    {
+        //        PatientId = patient.PatientId,
+        //        PatientName = patient.User.Name,
+        //        BillType = BillType.Lab.ToString(),
+        //        PaymentMethod = paymentMethod,
+        //        PayStatus = PayStatus.Paid.ToString(),
+        //        Amount = amount,
+        //        BillDate = DateTime.Now
+        //    };
+
+        //    _context.BillingSections.Add(bill);
+        //    await _context.SaveChangesAsync();
+
+        //    TempData["Success"] = "Lab report uploaded and billed successfully.";
+        //    return RedirectToAction("Dashboard");
+        //}
+        [HttpPost]
         public async Task<IActionResult> Upload(int patientId, int doctorId, string testType, IFormFile file, string paymentMethod)
         {
             if (patientId == 0 || doctorId == 0 || string.IsNullOrWhiteSpace(testType) || file == null)
-            {
-                TempData["Error"] = "Missing required fields.";
-                return RedirectToAction("Dashboard");
-            }
+                return Json(new { success = false, message = "Missing required fields." });
 
             var patient = _context.Patients.Include(p => p.User).FirstOrDefault(p => p.PatientId == patientId);
             var doctor = _context.Doctors.Include(d => d.User).FirstOrDefault(d => d.DoctorId == doctorId);
 
             if (patient == null || doctor == null)
+                return Json(new { success = false, message = "Invalid patient or doctor selection." });
+
+            try
             {
-                TempData["Error"] = "Invalid patient or doctor selection.";
-                return RedirectToAction("Dashboard");
+                using var memoryStream = new MemoryStream();
+                await file.CopyToAsync(memoryStream);
+                var fileBytes = memoryStream.ToArray();
+                var fileName = Path.GetFileName(file.FileName);
+
+                var report = new LabReport
+                {
+                    PatientId = patient.PatientId,
+                    DoctorId = doctor.DoctorId,
+                    TestType = testType,
+                    ReportFileData = fileBytes,
+                    FileName = fileName,
+                    UploadedOn = DateTime.Now
+                };
+
+                _context.LabReports.Add(report);
+
+                decimal amount = testType switch
+                {
+                    "Blood Test" => 500,
+                    "X-Ray" => 800,
+                    "MRI" => 2000,
+                    "CT Scan" => 1500,
+                    "ECG" => 600,
+                    "Urine Test" => 300,
+                    "Liver Function Test" => 700,
+                    "Thyroid Test" => 650,
+                    "COVID-19 Test" => 900,
+                    _ => 400
+                };
+
+                var bill = new BillingSection
+                {
+                    PatientId = patient.PatientId,
+                    PatientName = patient.User.Name,
+                    BillType = BillType.Lab.ToString(),
+                    PaymentMethod = paymentMethod,
+                    PayStatus = PayStatus.Paid.ToString(),
+                    Amount = amount,
+                    BillDate = DateTime.Now
+                };
+
+                _context.BillingSections.Add(bill);
+                await _context.SaveChangesAsync();
+
+                return Json(new { success = true, message = "✅ Lab report uploaded and billed successfully." });
             }
-
-            using var memoryStream = new MemoryStream();
-            await file.CopyToAsync(memoryStream);
-            var fileBytes = memoryStream.ToArray();
-            var fileName = Path.GetFileName(file.FileName);
-
-            var report = new LabReport
+            catch (Exception ex)
             {
-                PatientId = patient.PatientId,
-                DoctorId = doctor.DoctorId,
-                TestType = testType,
-                ReportFileData = fileBytes,
-                FileName = fileName,
-                UploadedOn = DateTime.Now
-            };
-
-            _context.LabReports.Add(report);
-
-            decimal amount = testType switch
-            {
-                "Blood Test" => 500,
-                "X-Ray" => 800,
-                "MRI" => 2000,
-                "CT Scan" => 1500,
-                "ECG" => 600,
-                "Urine Test" => 300,
-                "Liver Function Test" => 700,
-                "Thyroid Test" => 650,
-                "COVID-19 Test" => 900,
-                _ => 400
-            };
-
-            var bill = new BillingSection
-            {
-                PatientId = patient.PatientId,
-                PatientName = patient.User.Name,
-                BillType = BillType.Lab.ToString(),
-                PaymentMethod = paymentMethod,
-                PayStatus = PayStatus.Paid.ToString(),
-                Amount = amount,
-                BillDate = DateTime.Now
-            };
-
-            _context.BillingSections.Add(bill);
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] = "Lab report uploaded and billed successfully.";
-            return RedirectToAction("Dashboard");
+                // Optional: log ex.Message
+                return Json(new { success = false, message = "❌ Upload failed. Please try again." });
+            }
         }
 
 

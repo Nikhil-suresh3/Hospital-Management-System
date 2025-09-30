@@ -1,4 +1,4 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Upload Lab Report";
     Layout = "~/Views/Shared/_LabLayout.cshtml";
 }
@@ -142,6 +142,190 @@
         });
 
         let debounceTimer;
+    </script>
+}
+ *@
+@{
+    ViewData["Title"] = "Upload Lab Report";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Upload Lab Report</h2>
+
+<form id="uploadForm" asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Test Type</label>
+        @if (ViewBag.TestTypes is List<string> testTypes && testTypes.Any())
+        {
+            <select name="testType" class="form-select" required>
+                <option value="">-- Select Test Type --</option>
+                @foreach (var type in testTypes)
+                {
+                    <option value="@type">@type</option>
+                }
+            </select>
+        }
+        else
+        {
+            <p class="text-danger">No test types available. Please check configuration.</p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Search & Select Patient</label>
+        <input type="text" id="patientSearchInput" class="form-control mb-2" placeholder="Type to filter patients..." />
+        <select name="patientId" id="patientDropdown" class="form-select" required>
+            <option value="">-- Select Patient --</option>
+            @foreach (var p in ViewBag.Patients as List<Patient>)
+            {
+                <option value="@p.PatientId">@p.User.Name (@p.User.Email)</option>
+            }
+        </select>
+        <div id="noMatchMessage" class="text-danger mt-2 d-none">No matching patient found.</div>
+    </div>
+
+    <div class="mb-3">
+        <label>Select Doctor</label>
+        @if (ViewBag.Doctors is List<Doctor> doctors && doctors.Any())
+        {
+            <select name="doctorId" class="form-select" required>
+                <option value="">-- Select Doctor --</option>
+                @foreach (var d in doctors)
+                {
+                    <option value="@d.DoctorId">@d.User.Name (@d.User.Email)</option>
+                }
+            </select>
+        }
+        else
+        {
+            <p class="text-danger">No doctors found. Please check database.</p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Upload Report (PDF)</label>
+        <input type="file" name="file" class="form-control" accept=".pdf" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Amount</label>
+        <input type="text" id="reportAmount" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Payment Method</label>
+        <select name="paymentMethod" class="form-select" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="Cash">Cash</option>
+            <option value="Upi">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+    </div>
+
+    <button type="button" id="uploadBtn" class="btn btn-success">Upload & Generate Bill</button>
+</form>
+
+<!-- Modal for feedback -->
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="uploadModalLabel">Upload Status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center" id="uploadModalBody"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const testPrices = {
+            "Blood Test": 500,
+            "X-Ray": 800,
+            "MRI": 2000,
+            "CT Scan": 1500,
+            "ECG": 600,
+            "Urine Test": 300,
+            "Liver Function Test": 700,
+            "Thyroid Test": 650,
+            "COVID-19 Test": 900
+        };
+
+        let debounceTimer;
+
+        $(document).ready(function () {
+            // Auto-fill amount
+            $("select[name='testType']").on("change", function () {
+                const selected = $(this).val();
+                const price = testPrices[selected];
+                $("#reportAmount").val(price ? `₹ ${price}` : "");
+            });
+
+            // Patient search
+            $("#patientSearchInput").on("input", function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    const searchValue = $(this).val().toLowerCase();
+                    let matchCount = 0;
+                    let lastMatchIndex = -1;
+
+                    $("#patientDropdown option").each(function (i) {
+                        const text = $(this).text().toLowerCase();
+                        if (i === 0 || text.includes(searchValue)) {
+                            $(this).prop("hidden", false);
+                            if (i !== 0) {
+                                matchCount++;
+                                lastMatchIndex = i;
+                            }
+                        } else {
+                            $(this).prop("hidden", true);
+                        }
+                    });
+
+                    $("#noMatchMessage").toggleClass("d-none", matchCount > 0);
+                    $("#patientDropdown")[0].selectedIndex = matchCount === 1 ? lastMatchIndex : 0;
+                }, 300);
+            });
+
+            // Upload & bill
+            $("#uploadBtn").on("click", function () {
+                const form = $("#uploadForm")[0];
+                const formData = new FormData(form);
+
+                $.ajax({
+                    type: "POST",
+                    url: $(form).attr("action"),
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        const modal = new bootstrap.Modal(document.getElementById("uploadModal"));
+                        const body = $("#uploadModalBody");
+                        const header = $("#uploadModal .modal-header");
+
+                        if (response.success) {
+                            body.text(response.message);
+                            header.removeClass("bg-danger").addClass("bg-success");
+                        } else {
+                            body.text(response.message);
+                            header.removeClass("bg-success").addClass("bg-danger");
+                        }
+
+                        modal.show();
+                    },
+                    error: function () {
+                        const modal = new bootstrap.Modal(document.getElementById("uploadModal"));
+                        $("#uploadModalBody").text("Server error. Please try again.");
+                        $("#uploadModal .modal-header").removeClass("bg-success").addClass("bg-danger");
+                        modal.show();
+                    }
+                });
+            });
+        });
     </script>
 }
 
