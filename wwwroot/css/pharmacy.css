@@ -4,10 +4,9 @@
 }
 
 .navbar {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* subtle elevation */
-
-    z-index: 1000;
+    background-color: #6dd5ed !important;
 }
+
 
 .sidebar {
     height: 100vh;

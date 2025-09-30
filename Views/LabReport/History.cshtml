@@ -1,0 +1,42 @@
+﻿@model List<LabReportHistoryViewModel>
+@{
+    ViewData["Title"] = "Lab Report History";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Lab Report History</h2>
+
+@if (Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Test Type</th>
+                <th>Uploaded On</th>
+                <th>File</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var report in Model)
+            {
+                <tr>
+                    <td>@report.PatientName</td>
+                    <td>@report.DoctorName</td>
+                    <td>@report.TestType</td>
+                    <td>@report.UploadedOn.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td>
+                        <a asp-action="Download" asp-route-id="@report.ReportId" class="btn btn-sm btn-outline-primary">
+                            @report.FileName
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No lab reports found.</div>
+}

@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Upload Lab Report";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Upload Lab Report</h2>
+
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Test Type</label>
+        @if (ViewBag.TestTypes is List<string> testTypes && testTypes.Any())
+        {
+            <select name="testType" class="form-select" required>
+                <option value="">-- Select Test Type --</option>
+                @foreach (var type in testTypes)
+                {
+                    <option value="@type">@type</option>
+                }
+            </select>
+        }
+        else
+        {
+            <p class="text-danger">No test types available. Please check configuration.</p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Search & Select Patient</label>
+        <input type="text" id="patientSearchInput" class="form-control mb-2" placeholder="Type to filter patients..." />
+
+        <select name="patientId" id="patientDropdown" class="form-select" required>
+            <option value="">-- Select Patient --</option>
+            @foreach (var p in ViewBag.Patients as List<Patient>)
+            {
+                <option value="@p.PatientId">@p.User.Name (@p.User.Email)</option>
+            }
+        </select>
+
+        <div id="noMatchMessage" class="text-danger mt-2 d-none">No matching patient found.</div>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label>Select Doctor</label>
+        @if (ViewBag.Doctors is List<Doctor> doctors && doctors.Any())
+        {
+            <select name="doctorId" class="form-select" required>
+                <option value="">-- Select Doctor --</option>
+                @foreach (var d in doctors)
+                {
+                    <option value="@d.DoctorId">@d.User.Name (@d.User.Email)</option>
+                }
+            </select>
+        }
+        else
+        {
+            <p class="text-danger">No doctors found. Please check database.</p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label>Upload Report (PDF)</label>
+        <input type="file" name="file" class="form-control" accept=".pdf" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Amount</label>
+        <input type="text" id="reportAmount" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Payment Method</label>
+        <select name="paymentMethod" class="form-select" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="Cash">Cash</option>
+            <option value="Upi">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Upload & Generate Bill</button>
+</form>
+
+@section Scripts {
+    <script>
+        const testPrices = {
+            "Blood Test": 500,
+            "X-Ray": 800,
+            "MRI": 2000,
+            "CT Scan": 1500,
+            "ECG": 600,
+            "Urine Test": 300,
+            "Liver Function Test": 700,
+            "Thyroid Test": 650,
+            "COVID-19 Test": 900
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // 💰 Auto-fill amount based on test type
+            const testTypeSelect = document.querySelector("select[name='testType']");
+            const amountInput = document.getElementById("reportAmount");
+
+            if (testTypeSelect && amountInput) {
+                testTypeSelect.addEventListener("change", function () {
+                    const selected = testTypeSelect.value;
+                    amountInput.value = testPrices[selected] ? `₹ ${testPrices[selected]}` : "";
+                });
+            }
+
+            // 🔍 Searchable patient dropdown
+            const patientInput = document.getElementById("patientSearchInput");
+            const patientDropdown = document.getElementById("patientDropdown");
+            const noMatchMessage = document.getElementById("noMatchMessage");
+
+            patientInput.addEventListener("input", function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    const searchValue = patientInput.value.toLowerCase();
+                    let matchCount = 0;
+                    let lastMatchIndex = -1;
+
+                    for (let i = 0; i < patientDropdown.options.length; i++) {
+                        const option = patientDropdown.options[i];
+                        const text = option.text.toLowerCase();
+
+                        if (i === 0 || text.includes(searchValue)) {
+                            option.hidden = false;
+                            if (i !== 0) {
+                                matchCount++;
+                                lastMatchIndex = i;
+                            }
+                        } else {
+                            option.hidden = true;
+                        }
+                    }
+
+                    noMatchMessage.classList.toggle("d-none", matchCount > 0);
+                    patientDropdown.selectedIndex = matchCount === 1 ? lastMatchIndex : 0;
+                }, 300);
+            });
+        });
+
+        let debounceTimer;
+    </script>
+}
+

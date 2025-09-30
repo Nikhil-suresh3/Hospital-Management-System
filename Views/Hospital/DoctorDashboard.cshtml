@@ -21,14 +21,23 @@
                 <ul class="list-group list-group-flush">
                     @if (Model.appointmentsToday != null && Model.appointmentsToday.Any())
                     {
-                        foreach (var appt in Model.appointmentsToday)
+                        @foreach (var appt in Model.appointmentsToday)
                         {
                             <li class="list-group-item">
                                 <strong>@appt.ScheduleDate.ToString("dd MMM yyyy")</strong> at <strong>
                                     @appt.ScheduleTime.ToString(@"hh\:mm")
-                                </strong> with <strong>@appt.Patient?.User?.Name</strong>
+                                </strong> with
+                                @if (appt.Patient?.User != null)
+                                {
+                                    <strong>@appt.Patient.User.Name</strong>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Unknown Patient</span>
+                                }
                             </li>
                         }
+
                     }
                     else
                     {
