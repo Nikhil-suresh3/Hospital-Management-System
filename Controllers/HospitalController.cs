@@ -300,7 +300,7 @@ namespace CureHospital.Controllers
         {
             TempData.Clear(); // Clears success/error messages
                               // Optionally clear session or authentication here
-            return RedirectToAction("StaffLogin");
+            return RedirectToAction("LandingPage","Hospital");
         }
 
         public IActionResult Dashboard(string role)

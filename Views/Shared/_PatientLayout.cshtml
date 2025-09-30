@@ -49,15 +49,11 @@
                             🧪 Medical History
                         </a>
                     </li>
+                    
                     <li class="nav-item">
                         <a href="#" class="nav-link load-section @(currentAction == "PatientProfilePartial" ? "active" : "")"
                            data-url="@Url.Action("PatientProfilePartial", "Patient")">
                             👤 Profile
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="@Url.Action("Logout", "Patient")" class="nav-link">
-                            🔓 Logout
                         </a>
                     </li>
                 </ul>
@@ -83,7 +79,11 @@
                 $('#mainContent').load(url);
             });
         });
+            
+        
     </script>
+
+    
 
     @RenderSection("Scripts", required: false)
 </body>

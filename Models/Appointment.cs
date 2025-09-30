@@ -11,10 +11,12 @@ namespace CureHospital.Models
     {
         [Key]
         public int AppointmentId { get; set; }
-
+        
         // 🔹 Patient Info
         public int PatientId { get; set; } // For old user
+        [NotMapped]
         public string? PatientName { get; set; } // For new user
+
         public int? Age { get; set; } // For new user
         public string? Gender { get; set; } // For new user
 

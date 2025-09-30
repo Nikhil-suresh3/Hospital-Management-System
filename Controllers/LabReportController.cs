@@ -229,7 +229,7 @@ namespace CureHospital.Controllers
         {
             TempData.Clear(); // Clears success/error messages
                               // Optionally clear session or authentication here
-            return RedirectToAction("StaffLogin","Hospital");
+            return RedirectToAction("LandingPage","Hospital");
         }
     }
 }

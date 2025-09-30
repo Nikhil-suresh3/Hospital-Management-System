@@ -58,6 +58,7 @@ namespace CureHospital.Controllers
             var patient = new Patient
             {
                 UserId = user.UserId,
+                Password=user.PasswordHash,
                 Address = model.Address,
                 DateOfBirth = model.DateOfBirth
             };
@@ -182,46 +183,7 @@ namespace CureHospital.Controllers
                 .Include(p => p.User)
                 .FirstOrDefault(p => p.User.Email == email);
 
-            if (patient == null)
-                return RedirectToAction("PatientLogin");
-
-            return PartialView("_PatientProfile", patient);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult UpdateProfile(Patient updatedPatient)
-        {
-            if (!ModelState.IsValid)
-            {
-                TempData["ErrorMessage"] = "Details Updated";
-                return PartialView("_PatientProfile", updatedPatient);
-            }
-
-            var existingPatient = _context.Patients
-                .Include(p => p.User)
-                .FirstOrDefault(p => p.PatientId == updatedPatient.PatientId);
-
-            if (existingPatient == null)
-            {
-                TempData["ErrorMessage"] = "Patient not found.";
-                return RedirectToAction("PatientLogin");
-            }
-
-            existingPatient.User.Name = updatedPatient.User.Name;
-            existingPatient.User.Contact = updatedPatient.User.Contact;
-            existingPatient.User.Gender = updatedPatient.User.Gender;
-            existingPatient.Address = updatedPatient.Address;
-            existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
-
-            if (!string.IsNullOrEmpty(updatedPatient.User.PasswordHash))
-            {
-                existingPatient.User.PasswordHash = updatedPatient.User.PasswordHash;
-            }
-
-            _context.SaveChanges();
-            TempData["SuccessMessage"] = "Profile updated successfully!";
-            return PartialView("_PatientProfile", existingPatient);
+            return View("PatientProfile", patient); // Full view
         }
 
         [HttpGet]
@@ -235,7 +197,62 @@ namespace CureHospital.Controllers
                 .Include(p => p.User)
                 .FirstOrDefault(p => p.User.Email == email);
 
-            return PartialView("_PatientProfile", patient);
+            if (patient == null)
+                return RedirectToAction("PatientLogin");
+
+            var model = new PatientProfileViewModel
+            {
+                PatientId = patient.PatientId,
+                UserId = patient.UserId,
+                Name = patient.User.Name,
+                Email = patient.User.Email,
+                Contact = patient.User.Contact,
+                Gender = patient.User.Gender,
+                Address = patient.Address,
+                DateOfBirth = patient.DateOfBirth
+            };
+
+            return PartialView("_PatientProfile", model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateProfile(PatientProfileViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Please correct the errors and try again.";
+                return PartialView("_PatientProfile", model);
+            }
+
+            var patient = _context.Patients
+                .Include(p => p.User)
+                .FirstOrDefault(p => p.PatientId == model.PatientId);
+
+            if (patient == null)
+            {
+                TempData["ErrorMessage"] = "Patient not found.";
+                return RedirectToAction("PatientLogin");
+            }
+
+            // Update User
+            patient.User.Name = model.Name;
+            patient.User.Contact = model.Contact;
+            patient.User.Gender = model.Gender;
+
+            if (!string.IsNullOrWhiteSpace(model.PasswordHash))
+            {
+                patient.User.PasswordHash = model.PasswordHash;
+                patient.Password = model.PasswordHash; // Sync to Patient table
+            }
+
+            // Update Patient
+            patient.Address = model.Address;
+            patient.DateOfBirth = model.DateOfBirth;
+
+            _context.SaveChanges();
+            TempData["SuccessMessage"] = "Profile updated successfully!";
+            return PartialView("_PatientProfile", model);
         }
 
         [HttpGet]

@@ -23,7 +23,7 @@ namespace CureHospital.Models
         public DateTime DateOfBirth { get; set; }
 
         
-
+        
        
 
       

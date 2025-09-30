@@ -1,11 +1,6 @@
-﻿@model CureHospital.Models.Patient
+﻿@model CureHospital.Models.PatientProfileViewModel
 @{
-    Layout = "~/Views/Shared/_PatientLayout.cshtml";
-    ViewData["Title"] = "Patient Profile";
-}
-
-@section Styles {
-    <link href="~/css/Patient/PatientProfile.css" rel="stylesheet" />
+    Layout = null;
 }
 
 <div class="container-fluid">
@@ -24,21 +19,22 @@
     <div class="card mb-4 p-4 shadow-sm">
         <h5 class="text-secondary">Profile Details</h5>
         <hr />
-        <p><strong>Name:</strong> @Model.User?.Name</p>
-        <p><strong>Email:</strong> @Model.User.Email</p>
-        <p><strong>Contact:</strong> @Model.User.Contact</p>
-        <p><strong>Gender:</strong> @Model.User.Gender</p>
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Contact:</strong> @Model.Contact</p>
+        <p><strong>Gender:</strong> @Model.Gender</p>
         <p><strong>Date of Birth:</strong> @Model.DateOfBirth.ToShortDateString()</p>
         <p><strong>Address:</strong> @Model.Address</p>
 
         <button id="toggleEditForm" class="btn btn-outline-primary mt-3">Edit Profile</button>
     </div>
 
-    <!-- Edit Form Section (hidden by default) -->
+    <!-- Edit Form Section -->
     <div id="editFormSection" class="card p-4 shadow-sm" style="display: none;">
         <h5 class="text-secondary">Update Profile</h5>
         <hr />
         <form id="updateProfileForm" method="post" asp-action="UpdateProfile">
+            @Html.AntiForgeryToken()
             @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
 
             <input type="hidden" asp-for="PatientId" />
@@ -47,19 +43,19 @@
             <div class="row g-4">
                 <div class="col-md-6">
                     <label class="form-label">Name</label>
-                    <input type="text" class="form-control" asp-for="User.Name" />
-                    <span asp-validation-for="User.Name" class="text-danger"></span>
+                    <input type="text" class="form-control" asp-for="Name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Email</label>
-                    <input type="email" class="form-control" asp-for="User.Email" readonly />
+                    <input type="email" class="form-control" asp-for="Email" readonly />
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Contact</label>
-                    <input type="text" class="form-control" asp-for="User.Contact" />
-                    <span asp-validation-for="User.Contact" class="text-danger"></span>
+                    <input type="text" class="form-control" asp-for="Contact" />
+                    <span asp-validation-for="Contact" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
@@ -70,13 +66,13 @@
 
                 <div class="col-md-6">
                     <label class="form-label">Gender</label>
-                    <select class="form-select" asp-for="User.Gender">
+                    <select class="form-select" asp-for="Gender">
                         <option value="">-- Select Gender --</option>
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
                         <option value="Other">Other</option>
                     </select>
-                    <span asp-validation-for="User.Gender" class="text-danger"></span>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
@@ -87,29 +83,29 @@
 
                 <div class="col-md-6">
                     <label class="form-label">New Password</label>
-                    <input type="password" class="form-control" asp-for="User.PasswordHash" />
-                    <span asp-validation-for="User.PasswordHash" class="text-danger"></span>
+                    <input type="password" class="form-control" asp-for="PasswordHash" />
+                    <span asp-validation-for="PasswordHash" class="text-danger"></span>
                 </div>
             </div>
 
             <button type="submit" class="btn btn-primary mt-4">Update Profile</button>
         </form>
     </div>
-</div>
-
-@section Scripts {
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
     <script>
-        $(document).ready(function () {
-            $('#toggleEditForm').click(function () {
+        (function () {
+            $.validator.unobtrusive.parse('#updateProfileForm');
+
+            $('#toggleEditForm').off('click').on('click', function () {
                 $('#editFormSection').slideToggle();
             });
 
-            $('#updateProfileForm').submit(function (e) {
+            $('#updateProfileForm').off('submit').on('submit', function (e) {
                 e.preventDefault();
                 var form = $(this);
+                var submitBtn = form.find('button[type="submit"]');
+                submitBtn.prop('disabled', true);
+
                 $.ajax({
                     url: form.attr('action'),
                     type: 'POST',
@@ -119,9 +115,12 @@
                     },
                     error: function () {
                         alert('An error occurred while updating the profile.');
+                    },
+                    complete: function () {
+                        submitBtn.prop('disabled', false);
                     }
                 });
             });
-        });
+        })();
     </script>
-}
+</div>
