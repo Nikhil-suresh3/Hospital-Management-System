@@ -156,6 +156,19 @@ namespace CureHospital.Controllers
 
             return View(patient);
         }
+        [HttpGet]
+        public IActionResult DownloadReport(int reportId)
+        {
+            var report = _context.LabReports.FirstOrDefault(r => r.ReportId == reportId);
+            if (report == null || report.ReportFileData == null || report.ReportFileData.Length == 0)
+            {
+                return NotFound("Report not found or file missing.");
+            }
+
+            var fileName = report.FileName ?? $"Report_{report.ReportId}.pdf";
+            return File(report.ReportFileData, "application/pdf", fileName);
+        }
+
 
         [HttpGet]
         public IActionResult MedicalHistory()
@@ -171,6 +184,27 @@ namespace CureHospital.Controllers
 
             return PartialView(patient);
         }
+        [HttpGet]
+        public IActionResult BillingHistoryPartial()
+        {
+            var email = HttpContext.Session.GetString("PatientEmail");
+            if (string.IsNullOrEmpty(email))
+                return RedirectToAction("PatientLogin");
+
+            var patient = _context.Patients
+                .Include(p => p.Bills)
+                .FirstOrDefault(p => p.User.Email == email);
+
+            if (patient == null)
+                return RedirectToAction("PatientLogin");
+
+            var billingHistory = patient.Bills
+                .OrderByDescending(b => b.BillDate)
+                .ToList();
+
+            return PartialView("_BillingHistoryPartial", billingHistory);
+        }
+
 
         [HttpGet]
         public IActionResult PatientProfile()
