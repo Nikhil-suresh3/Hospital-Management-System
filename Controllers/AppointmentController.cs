@@ -23,18 +23,21 @@ namespace hms.Controllers
             return View();
         }
 
-        // 🔹 Login POST
         [HttpPost]
         public IActionResult Login(string email, string password)
         {
-            if (email == "reception@hospital.com" && password == "admin123")
+            var user = _context.Users.FirstOrDefault(u => u.Email == email && u.Role == "Receptionist");
+
+            if (user != null && user.PasswordHash == password)
             {
                 return RedirectToAction("AppointRegister");
             }
 
-            ViewBag.Error = "Invalid credentials";
+            ViewBag.Error = "Invalid credentials or unauthorized role";
             return View("AppointLogin");
         }
+
+
 
         // 🔹 Appointment Form View
         public IActionResult AppointRegister()

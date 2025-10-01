@@ -27,7 +27,7 @@ public class AdminLoginController : Controller
         }
 
         var user = _context.Users
-            .FirstOrDefault(u => u.Email == model.Email && u.PasswordHash == model.PasswordHash);
+            .FirstOrDefault(u => u.Email == model.Email && u.PasswordHash == model.PasswordHash && u.Role == "Admin");
 
         if (user != null)
         {
