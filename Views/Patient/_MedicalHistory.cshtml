@@ -1,11 +1,7 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
-@model CureHospital.Models.Patient
+﻿@model CureHospital.Models.Patient
 
 <h2 class="mb-4 text-info">🧪 Medical History</h2>
+
 <!-- Lab Reports -->
 <div class="card mb-4 p-4">
     <h5 class="text-secondary">Lab Reports</h5>
@@ -15,21 +11,33 @@
         <table class="table table-bordered">
             <thead>
                 <tr>
-                    <th>Report ID</th>
+                    
                     <th>Doctor</th>
+                    <th>Test Type</th>
+                    <th>Uploaded On</th>
                     <th>Report File</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var report in Model.LabReports)
+                @foreach (var report in Model.LabReports.OrderByDescending(r => r.UploadedOn))
                 {
                     <tr>
-                        <td>@report.ReportId</td>
+                       
                         <td>@report.Doctor?.User?.Name</td>
+                        <td>@report.TestType</td>
+                        <td>@report.UploadedOn.ToString("dd-MMM-yyyy hh:mm tt")</td>
                         <td>
-                            @* <a href="@Url.Content(report.ReportFile)" target="_blank" class="btn btn-sm btn-outline-primary">
-                                View Report
-                            </a> *@
+                            @if (report.ReportFileData != null && report.ReportFileData.Length > 0)
+                            {
+                                <a href="@Url.Action("DownloadReport", "Patient", new { reportId = report.ReportId })"
+                                   class="btn btn-sm btn-outline-primary" target="_blank">
+                                    View Report
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No file uploaded</span>
+                            }
                         </td>
                     </tr>
                 }
@@ -38,7 +46,7 @@
     }
     else
     {
-        <p>No lab reports available.</p>
+        <p class="text-muted">No lab reports available.</p>
     }
 </div>
 
@@ -62,9 +70,7 @@
                 {
                     <tr>
                         <td>@appointment.ScheduleDate.ToShortDateString()</td>
-                        <td>
-                            @appointment.ScheduleTime.ToString(@"hh\:mm")
-                        </td>
+                        <td>@appointment.ScheduleTime.ToString(@"hh\:mm")</td>
                         <td>@appointment.Doctor?.User?.Name</td>
                         <td>@appointment.Department</td>
                     </tr>
@@ -74,6 +80,6 @@
     }
     else
     {
-        <p>No past appointments available.</p>
+        <p class="text-muted">No past appointments available.</p>
     }
 </div>
