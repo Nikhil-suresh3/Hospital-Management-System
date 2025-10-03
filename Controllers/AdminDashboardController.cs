@@ -144,7 +144,7 @@ public class AdminDashboardController : Controller
     public IActionResult StaffList()
     {
         var staff = _context.Users
-            .Where(u => u.Role != "Patient")
+            .Where(u => u.Role != "Patient" && u.Role!="Admin")
             .ToList();
         return View(staff);
     }
