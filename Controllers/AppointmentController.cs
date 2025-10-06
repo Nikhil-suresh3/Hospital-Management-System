@@ -55,11 +55,87 @@ namespace hms.Controllers
         }
 
         // 🔹 Confirm Appointment POST
-        
-      
-       
+
+
+
+        //[HttpPost]
+        //public IActionResult ConfirmAppointment(Appointment appointment, string PatientName, int? Age, string Gender, string oldUserEmail, string newUserEmail, string Contact, string Address, string DOB, string Password)
+        //{
+        //    string Email = oldUserEmail ?? newUserEmail;
+
+        //    if (string.IsNullOrEmpty(Email))
+        //    {
+        //        TempData["Success"] = "❌ Email is required.";
+        //        return RedirectToAction("AppointRegister");
+        //    }
+
+        //    appointment.ScheduleTime = DateTime.ParseExact(Request.Form["ScheduleTime"], "hh:mm tt", CultureInfo.InvariantCulture).TimeOfDay;
+
+        //    bool slotTaken = _context.Appointments.Any(a =>
+        //        a.DoctorId == appointment.DoctorId &&
+        //        a.ScheduleDate.Date == appointment.ScheduleDate.Date &&
+        //        a.Session == appointment.Session &&
+        //        a.ScheduleTime == appointment.ScheduleTime);
+
+        //    if (slotTaken)
+        //    {
+        //        TempData["Success"] = "⚠️ This time slot is already booked for the selected doctor.";
+        //        return RedirectToAction("AppointRegister");
+        //    }
+
+        //    var existingPatient = _context.Patients
+        //        .Include(p => p.User)
+        //        .FirstOrDefault(p => p.User.Email == Email); // ✅ FIX: Email is in User
+
+        //    if (existingPatient == null)
+        //    {
+        //        // 🆕 New Patient Flow
+        //        var user = new User
+        //        {
+        //            Name = PatientName,
+        //            Gender = Gender,
+        //            Email = Email,
+        //            Contact = Contact,
+        //            Role = "Patient"
+        //        };
+
+        //        var hasher = new PasswordHasher<User>();
+        //        user.PasswordHash = hasher.HashPassword(user, Password);
+        //        _context.Users.Add(user);
+        //        _context.SaveChanges();
+
+        //        var patient = new Patient
+        //        {
+        //            UserId = user.UserId,
+        //            DateOfBirth = DateTime.Parse(DOB),
+        //            Address = Address,
+        //            Password = user.PasswordHash
+        //        };
+        //        _context.Patients.Add(patient);
+        //        _context.SaveChanges();
+
+        //        appointment.PatientId = patient.PatientId;
+        //        appointment.PatientName = user.Name;
+        //        appointment.Age = CalculateAge(patient.DateOfBirth);
+        //        appointment.Gender = user.Gender; // ✅ FIX: Gender from User
+        //    }
+        //    else
+        //    {
+        //        // 🧓 Existing Patient Flow
+        //        appointment.PatientId = existingPatient.PatientId;
+        //        appointment.PatientName = existingPatient.User.Name;
+        //        appointment.Age = CalculateAge(existingPatient.DateOfBirth);
+        //        appointment.Gender = existingPatient.User.Gender; // ✅ FIX: Gender from User
+        //    }
+
+        //    _context.Appointments.Add(appointment);
+        //    _context.SaveChanges();
+
+        //    TempData["Success"] = "✅ Appointment booked successfully!";
+        //    return RedirectToAction("AppointRegister");
+        //}
         [HttpPost]
-        public IActionResult ConfirmAppointment(Appointment appointment, string PatientName, int? Age, string Gender, string oldUserEmail, string newUserEmail, string Contact, string Address, string DOB, string Password)
+        public IActionResult ConfirmAppointment(Appointment appointment, string PatientName, int? Age, string Gender, string oldUserEmail, string newUserEmail, string Contact, string Address, string DOB, string Password, string paymentMethod)
         {
             string Email = oldUserEmail ?? newUserEmail;
 
@@ -85,11 +161,10 @@ namespace hms.Controllers
 
             var existingPatient = _context.Patients
                 .Include(p => p.User)
-                .FirstOrDefault(p => p.User.Email == Email); // ✅ FIX: Email is in User
+                .FirstOrDefault(p => p.User.Email == Email);
 
             if (existingPatient == null)
             {
-                // 🆕 New Patient Flow
                 var user = new User
                 {
                     Name = PatientName,
@@ -117,21 +192,35 @@ namespace hms.Controllers
                 appointment.PatientId = patient.PatientId;
                 appointment.PatientName = user.Name;
                 appointment.Age = CalculateAge(patient.DateOfBirth);
-                appointment.Gender = user.Gender; // ✅ FIX: Gender from User
+                appointment.Gender = user.Gender;
             }
             else
             {
-                // 🧓 Existing Patient Flow
                 appointment.PatientId = existingPatient.PatientId;
                 appointment.PatientName = existingPatient.User.Name;
                 appointment.Age = CalculateAge(existingPatient.DateOfBirth);
-                appointment.Gender = existingPatient.User.Gender; // ✅ FIX: Gender from User
+                appointment.Gender = existingPatient.User.Gender;
             }
 
             _context.Appointments.Add(appointment);
             _context.SaveChanges();
 
-            TempData["Success"] = "✅ Appointment booked successfully!";
+            // 💳 Generate Bill
+            var bill = new BillingSection
+            {
+                PatientId = appointment.PatientId,
+                PatientName = appointment.PatientName,
+                BillType = BillType.Appointment.ToString(),
+                PaymentMethod = paymentMethod,
+                PayStatus = PayStatus.Paid.ToString(),
+                Amount = 300, // 💰 Fixed appointment fee, or make dynamic if needed
+                BillDate = DateTime.Now
+            };
+
+            _context.BillingSections.Add(bill);
+            _context.SaveChanges();
+
+            TempData["Success"] = "✅ Appointment booked and billed successfully!";
             return RedirectToAction("AppointRegister");
         }
 

@@ -103,10 +103,25 @@
                 </select>
             </div>
 
+            @* <div class="mb-3"><label>Consultation Fee (₹)</label><input type="number" class="form-control" id="consultationFee" name="ConsultationFee" required readonly /></div>
+
+            <button type="submit" class="btn btn-success w-100">Confirm Appointment</button> *@
             <div class="mb-3"><label>Consultation Fee (₹)</label><input type="number" class="form-control" id="consultationFee" name="ConsultationFee" required readonly /></div>
 
+            <div class="mb-3">
+                <label>Payment Method</label>
+                <select class="form-select" name="paymentMethod" required>
+                    <option disabled selected value="">-- Select Payment Method --</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+
             <button type="submit" class="btn btn-success w-100">Confirm Appointment</button>
+
         </form>
+
     </div>
 </div>
 
