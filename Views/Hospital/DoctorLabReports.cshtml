@@ -1,32 +1,32 @@
-﻿@model List<CureHospital.Models.LabReport>
+﻿@model CureHospital.Models.DoctorLabReportsViewModel
 @using CureHospital.Models
+
 @{
     ViewData["Title"] = "Lab Reports";
-    var doctor = ViewBag.Doctor as Doctor;
+    var doctor = Model.Doctor;
     Layout = "~/Views/Shared/_DoctorLayout.cshtml";
 }
 
 @section Styles {
     <link href="~/css/Staff/DoctorLabReports.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
 }
 
 <div class="container mt-4">
-    <h2 class="fw-bold mb-3">🧪 Lab Reports Viewer</h2>
+    <h2 class="fw-bold mb-3">Lab Reports Viewer</h2>
     <hr />
 
     <!-- Search Form -->
     <form method="get" asp-action="DoctorLabReports" asp-controller="Hospital">
         <input type="hidden" name="userId" value="@doctor?.UserId" />
         <div class="card mb-4 shadow-sm">
-            <div class="card-header bg-light fw-semibold">🔍 Search Patient</div>
+            <div class="card-header bg-light fw-semibold"> Search Patient</div>
             <div class="card-body">
                 <div class="row g-3 align-items-center">
                     <div class="col-md-5">
-                        <input type="text" name="searchName" class="form-control" placeholder="Enter Patient Name or ID" value="@ViewBag.SearchName" />
+                        <input type="text" name="searchName" class="form-control" placeholder="Enter Patient Name or ID" value="@Model.SearchName" />
                     </div>
                     <div class="col-md-4">
-                        <input type="text" name="testType" class="form-control" placeholder="Enter Test Type" value="@ViewBag.TestType" />
+                        <input type="text" name="testType" class="form-control" placeholder="Enter Test Type" value="@Model.TestType" />
                     </div>
                     <div class="col-md-3">
                         <button type="submit" class="btn btn-primary w-100">
@@ -39,25 +39,25 @@
     </form>
 
     <!-- Results Section -->
-    @if (Model != null && Model.Any())
+    @if (Model.Reports != null && Model.Reports.Any())
     {
         <div class="mb-3 text-muted">
-            <i class="bi bi-file-earmark-medical"></i> Showing @Model.Count report(s)
+            <i class="bi bi-file-earmark-medical"></i> Showing @Model.Reports.Count report(s)
         </div>
 
-        foreach (var report in Model)
+        foreach (var report in Model.Reports)
         {
             <div class="report-card card mb-4 shadow-sm">
                 <div class="card-body">
-                    <h5 class="card-title fw-bold mb-3">🧾 Report ID: @report.ReportId</h5>
+                    <h5 class="card-title fw-bold mb-3">Report ID: @report.ReportId</h5>
                     <ul class="list-unstyled mb-3">
-                        <li><strong>👤 Patient:</strong> @report.Patient.User.Name</li>
-                        <li><strong>🧪 Test Type:</strong> @report.TestType</li>
-                        <li><strong>👨‍⚕️ Doctor:</strong> Dr. @report.Doctor.User.Name</li>
+                        <li><strong>Patient:</strong> @report.Patient.User.Name</li>
+                        <li><strong>Test Type:</strong> @report.TestType</li>
+                        <li><strong>Doctor:</strong> Dr. @report.Doctor.User.Name</li>
                     </ul>
                     <a href="@Url.Action("ViewLabReport", "Hospital", new { reportId = report.ReportId })"
                        target="_blank" class="btn btn-sm btn-success">
-                        📄 View PDF
+                        View PDF
                     </a>
                 </div>
             </div>
