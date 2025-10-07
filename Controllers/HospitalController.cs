@@ -133,7 +133,7 @@ namespace CureHospital.Controllers
             ViewBag.Doctor = doctor;
             return View(appointments.OrderByDescending(a => a.ScheduleDate).ToList());
         }
-
+        //labreports
 
         [HttpGet]
         public IActionResult DoctorLabReports(int userId, string searchName, string testType)
