@@ -133,7 +133,7 @@ namespace CureHospital.Controllers
             ViewBag.Doctor = doctor;
             return View(appointments.OrderByDescending(a => a.ScheduleDate).ToList());
         }
-        //labreports
+
 
         [HttpGet]
         public IActionResult DoctorLabReports(int userId, string searchName, string testType)
@@ -156,7 +156,7 @@ namespace CureHospital.Controllers
 
             if (!string.IsNullOrWhiteSpace(testType))
                 reports = reports.Where(r => r.TestType.Contains(testType));
-            ViewBag.Doctor = doctor;
+            ViewBag.Doctor  = doctor;
             var vm = new DoctorLabReportsViewModel
             {
                 Doctor = doctor,
