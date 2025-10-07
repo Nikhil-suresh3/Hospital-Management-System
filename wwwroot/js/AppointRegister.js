@@ -1,4 +1,5 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+﻿
+document.addEventListener("DOMContentLoaded", function () {
     const newUserRadio = document.getElementById("newUser");
     const oldUserRadio = document.getElementById("oldUser");
     const appointmentSection = document.getElementById("appointmentSection");
@@ -11,6 +12,7 @@
     const appointmentForm = document.getElementById("appointmentForm");
     const doctorSelect = document.getElementById("doctor");
     const oldUserEmailInput = document.getElementById("patientEmail");
+    const departmentSelect = document.getElementById("department");
 
     const timeSlots = {
         Morning: ["08:00 AM", "08:30 AM", "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM"],
@@ -99,27 +101,43 @@
             });
     });
 
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        return `${day}:${month}:${year}`;
+    }
+
+    function formatTime(timeString) {
+        const [hourStr, minuteStr, period] = timeString.split(/[: ]/);
+        const hour = parseInt(hourStr, 10);
+        const minute = minuteStr;
+        return `${hour.toString().padStart(2, '0')}:${minute} ${period}`;
+    }
+
     function showConfirmationAndSubmit() {
-        const name = document.getElementById("patientName")?.value || "Old User";
         const age = document.getElementById("age")?.value || "N/A";
         const gender = document.getElementById("gender")?.value || "N/A";
-        const department = document.getElementById("department")?.value || "N/A";
+        const department = departmentSelect?.value || "N/A";
         const doctor = doctorSelect.selectedOptions[0]?.textContent || "N/A";
         const session = document.querySelector("input[name='session']:checked")?.value || "N/A";
-        const dateInput = scheduleDateInput?.value || "N/A";
-        const time = timeSelect?.value || "N/A";
+        const rawDate = scheduleDateInput?.value || "N/A";
+        const rawTime = timeSelect?.value || "N/A";
         const fee = consultationFeeInput?.value || "N/A";
+
+        const formattedDate = formatDate(rawDate);
+        const formattedTime = formatTime(rawTime);
 
         const summary = `
 ✅ Appointment Details
-👤 Name: ${name}
 🎂 Age: ${age}
 ⚧ Gender: ${gender}
 🏥 Department: ${department}
 🩺 Doctor: ${doctor}
-📅 Date: ${dateInput}
+📅 Date: ${formattedDate}
 🕒 Session: ${session}
-⏰ Time: ${time}
+⏰ Time: ${formattedTime}
 💰 Fee: ₹${fee}
 `;
 
@@ -127,6 +145,27 @@
             appointmentForm.submit();
         }
     }
+
+    departmentSelect.addEventListener("change", function () {
+        const selectedDept = this.value;
+        doctorSelect.innerHTML = '<option disabled selected>Loading doctors...</option>';
+
+        fetch(`/Appointment/GetDoctorsByDepartment?department=${encodeURIComponent(selectedDept)}`)
+            .then(res => res.json())
+            .then(data => {
+                doctorSelect.innerHTML = '<option disabled selected>Select a doctor</option>';
+                data.forEach(doc => {
+                    const opt = document.createElement("option");
+                    opt.value = doc.doctorId;
+                    opt.textContent = doc.name;
+                    doctorSelect.appendChild(opt);
+                });
+            })
+            .catch(err => {
+                console.error("Error loading doctors:", err);
+                doctorSelect.innerHTML = '<option disabled selected>Error loading doctors</option>';
+            });
+    });
 
     const selectedSession = document.querySelector('input[name="session"]:checked');
     if (selectedSession && scheduleDateInput.value) {

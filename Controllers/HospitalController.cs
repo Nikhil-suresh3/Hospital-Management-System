@@ -66,7 +66,8 @@ namespace CureHospital.Controllers
                 case "doctor":
                     var doctor = GetDoctorByUserId(matchedUser.UserId);
                     if (doctor != null)
-                        return RedirectToAction("DoctorDashboard", new { userId = doctor.UserId });
+                        return RedirectToAction("DoctorDashboard", new { userId = doctor.UserId });///Hospital/DoctorDashboard?userId=101
+
                     break;
 
                 case "pharmacist":
@@ -117,12 +118,14 @@ namespace CureHospital.Controllers
             var appointments = _context.Appointments
                 .Include(a => a.Patient).ThenInclude(p => p.User)
                 .Where(a => a.DoctorId == doctor.DoctorId);
-
-            if (!string.IsNullOrEmpty(searchName))
-                appointments = appointments
-    .Where(a => a.Patient != null &&
-                a.Patient.User != null &&
-                a.Patient.User.Name.Contains(searchName));
+            if (!string.IsNullOrWhiteSpace(searchName))
+            {
+                string trimmedName = searchName.Trim().ToLower();
+                appointments = appointments.Where(a =>
+                    a.Patient != null &&
+                    a.Patient.User != null &&
+                    a.Patient.User.Name.ToLower().Contains(trimmedName));
+            }
 
 
             if (searchDate.HasValue)
@@ -155,11 +158,16 @@ namespace CureHospital.Controllers
             if (!string.IsNullOrWhiteSpace(testType))
                 reports = reports.Where(r => r.TestType.Contains(testType));
 
-            ViewBag.Doctor = doctor;
-            ViewBag.SearchName = searchName;
-            ViewBag.TestType = testType;
+            var vm = new DoctorLabReportsViewModel
+            {
+                Doctor = doctor,
+                Reports = reports.OrderByDescending(r => r.ReportId).ToList(),
+                SearchName = searchName,
+                TestType = testType
+            };
 
-            return View(reports.OrderByDescending(r => r.ReportId).ToList());
+            return View(vm);
+
         }
 
 
