@@ -10,7 +10,7 @@
 }
 
 @section Styles {
-   
+
     <link href="~/css/Staff/PatientHistory.css" rel="stylesheet" />
 }
 
@@ -82,7 +82,7 @@
                             @foreach (var report in reports.OrderByDescending(r => r.ReportId))
                             {
                                 <li class="list-group-item">
-                                    <span>Report ID: @report.ReportId</span>
+
                                     <span>Doctor: Dr. @report.Doctor?.User?.Name</span>
                                     <span class="badge bg-success">Available</span>
                                 </li>

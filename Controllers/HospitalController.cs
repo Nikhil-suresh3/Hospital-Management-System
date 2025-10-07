@@ -9,7 +9,6 @@ namespace CureHospital.Controllers
     public class HospitalController : Controller
     {
         private readonly HospitalDbContext _context;
-
         public HospitalController(HospitalDbContext context)
         {
             _context = context;
@@ -157,7 +156,7 @@ namespace CureHospital.Controllers
 
             if (!string.IsNullOrWhiteSpace(testType))
                 reports = reports.Where(r => r.TestType.Contains(testType));
-
+            ViewBag.Doctor  = doctor;
             var vm = new DoctorLabReportsViewModel
             {
                 Doctor = doctor,
