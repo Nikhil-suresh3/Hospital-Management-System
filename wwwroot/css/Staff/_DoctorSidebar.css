@@ -1,10 +1,10 @@
 ﻿/* Sidebar Container */
 .sidebar {
-    background-color: #e0f7fa;
+    background-color: #6dd5ed !important;
     width: 250px;
     height: 100vh;
     padding: 1.5rem;
-    border-right: 2px solid #b2ebf2;
+    border-right: 2px solid #4fc3f7;
     position: sticky;
     top: 0;
     overflow-y: auto;
@@ -12,7 +12,7 @@
 
 /* Sidebar Title */
 .sidebar-title {
-    color: #0077b6;
+    color: #ffffff;
     font-weight: bold;
     font-size: 1.2rem;
     margin-bottom: 1rem;
@@ -20,7 +20,7 @@
 
 /* Section Headings */
 .sidebar-section strong {
-    color: #0077b6;
+    color: #ffffff;
     font-size: 1rem;
     margin-bottom: 0.5rem;
     display: block;
@@ -28,7 +28,7 @@
 
 /* Navigation Links */
 .sidebar .nav-link {
-    color: #0077b6;
+    color: #ffffff;
     padding: 8px 12px;
     border-radius: 6px;
     transition: background-color 0.2s ease, font-weight 0.2s ease;
@@ -37,16 +37,16 @@
 
     /* Hover Effect */
     .sidebar .nav-link:hover {
-        background-color: #b2ebf2;
+        background-color: #4fc3f7;
         text-decoration: none;
         font-weight: 500;
     }
 
     /* Active Link Highlighting */
     .sidebar .nav-link.active {
-        background-color: #90e0ef;
+        background-color: #00bcd4;
         font-weight: bold;
-        border-left: 4px solid #0077b6;
+        border-left: 4px solid #ffffff;
     }
 
 /* Responsive Scroll */
