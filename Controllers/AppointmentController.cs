@@ -767,6 +767,13 @@ namespace hms.Controllers
                 TempData["Success"] = "❌ Email is required.";
                 return RedirectToAction("AppointRegister");
             }
+            //var scheduleTimeStr = Request.Form["ScheduleTime"];
+            //if (string.IsNullOrEmpty(scheduleTimeStr))
+            //{
+            //    TempData["Success"] = "❌ Schedule time is required.";
+            //    return RedirectToAction("AppointRegister");
+            //}
+            //appointment.ScheduleTime = DateTime.ParseExact(scheduleTimeStr, "hh:mm tt", CultureInfo.InvariantCulture).TimeOfDay;
 
             appointment.ScheduleTime = DateTime.ParseExact(Request.Form["ScheduleTime"], "hh:mm tt", CultureInfo.InvariantCulture).TimeOfDay;
 
