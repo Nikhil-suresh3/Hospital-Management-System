@@ -1,6 +1,7 @@
 ﻿$(document).ready(function () {
     const isEdit = window.location.href.includes("email=");
 
+    // Show/hide department field based on role
     if ($("#role").val() !== "Doctor") {
         $("#deptField").hide();
     }
@@ -13,8 +14,25 @@
         }
     });
 
+    // Form submission
     $("#staffForm").submit(function (e) {
         e.preventDefault();
+
+        const contact = $("#contact").val();
+        if (!/^\d{10}$/.test(contact)) {
+            alert("Contact number must be exactly 10 digits.");
+            return;
+        }
+
+        const passwordField = $("#password");
+        if (passwordField.length > 0) {
+            const password = passwordField.val();
+            const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+            if (!passwordRegex.test(password)) {
+                alert("Password must be at least 8 characters, include 1 uppercase letter, 1 number, and 1 special character.");
+                return;
+            }
+        }
 
         const payload = {
             name: $("#name").val(),
@@ -25,8 +43,6 @@
             dept: $("#dept").val()
         };
 
-        // Include password only if field exists (i.e., in Add mode)
-        const passwordField = $("#password");
         if (passwordField.length > 0) {
             payload.password = passwordField.val();
         }
@@ -39,6 +55,7 @@
         });
     });
 
+    // Delete user
     $(".delete-user").click(function () {
         const email = $(this).data("email");
         if (confirm("Are you sure you want to delete this user?")) {

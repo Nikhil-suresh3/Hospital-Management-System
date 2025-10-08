@@ -16,16 +16,22 @@
     <form id="staffForm">
         <div class="mb-3">
             <label>Email:</label>
-            <input type="email" class="form-control" id="email" value="@Model?.Email" required />
+            <input type="email" class="form-control" id="email" value="@Model?.Email"
+                   @(isEdit ? "readonly title='Email cannot be changed'" : "") required />
         </div>
+
         <div class="mb-3">
             <label>Name:</label>
             <input type="text" class="form-control" id="name" value="@Model?.Name" required />
         </div>
+
         <div class="mb-3">
             <label>Contact:</label>
-            <input type="text" class="form-control" id="contact" value="@Model?.Contact" required />
+            <input type="tel" class="form-control" id="contact" value="@Model?.Contact"
+                   maxlength="10" pattern="\d{10}" placeholder="Enter a 10-digit number" required />
+
         </div>
+
         <div class="mb-3">
             <label>Role:</label>
             <select class="form-select" id="role">
@@ -35,6 +41,7 @@
                 <option value="Labtechnician" selected="@("Labtechnician" == Model?.Role)">Lab Technician</option>
             </select>
         </div>
+
         <div class="mb-3">
             <label>Gender:</label>
             <select class="form-select" id="gender">
@@ -48,7 +55,7 @@
         {
             <div class="mb-3">
                 <label>Password:</label>
-                <input type="text" class="form-control" id="password" required />
+                <input type="text" class="form-control" id="password" placeholder="Password should have atleast 8 characters,1 UpperCase letter,1special character and 1 number " required />
             </div>
         }
 
@@ -62,8 +69,8 @@
                     </option>
                 }
             </select>
-
         </div>
+
         <button type="submit" class="btn btn-success">@ViewData["Title"]</button>
     </form>
 </div>

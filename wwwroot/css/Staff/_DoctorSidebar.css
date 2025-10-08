@@ -1,4 +1,5 @@
 ﻿/* Sidebar Container */
+
 .sidebar {
     background-color: #e0f7fa;
     width: 250px;
@@ -11,6 +12,7 @@
 }
 
 /* Sidebar Title */
+
 .sidebar-title {
     color: #0077b6;
     font-weight: bold;
@@ -19,6 +21,7 @@
 }
 
 /* Section Headings */
+
 .sidebar-section strong {
     color: #0077b6;
     font-size: 1rem;
@@ -27,6 +30,7 @@
 }
 
 /* Navigation Links */
+
 .sidebar .nav-link {
     color: #0077b6;
     padding: 8px 12px;
@@ -36,6 +40,7 @@
 }
 
     /* Hover Effect */
+
     .sidebar .nav-link:hover {
         background-color: #b2ebf2;
         text-decoration: none;
@@ -43,6 +48,7 @@
     }
 
     /* Active Link Highlighting */
+
     .sidebar .nav-link.active {
         background-color: #90e0ef;
         font-weight: bold;
@@ -50,7 +56,9 @@
     }
 
 /* Responsive Scroll */
+
 @media (max-height: 700px) {
+
     .sidebar {
         height: auto;
         max-height: 100vh;

@@ -9,7 +9,6 @@ namespace CureHospital.Controllers
     public class HospitalController : Controller
     {
         private readonly HospitalDbContext _context;
-
         public HospitalController(HospitalDbContext context)
         {
             _context = context;
