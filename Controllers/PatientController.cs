@@ -48,7 +48,7 @@ namespace CureHospital.Controllers
                 Email = model.Email,
                 Gender = model.Gender,
                 Contact = model.Contact,
-                PasswordHash = model.Password, // ⚠️ Plain text for local use
+                PasswordHash = model.Password, //  Plain text for local use
                 Role = UserRole.Patient.ToString()
             };
 
@@ -67,7 +67,7 @@ namespace CureHospital.Controllers
             _context.SaveChanges();
 
             TempData["SuccessMessage"] = "Registration successful!";
-            return RedirectToAction("PatientLogin");
+            return RedirectToAction("LandingPage", "Hospital");
         }
 
         // GET: Patient/Login

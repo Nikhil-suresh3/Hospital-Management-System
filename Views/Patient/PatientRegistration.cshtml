@@ -12,6 +12,8 @@
 }
 
 <div class="container">
+    <a asp-action="PatientLogin" asp-controller="Patient" class="row justify-content-center btn btn-warning mb-3">← Back to Login</a>
+
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card p-4">
@@ -19,7 +21,7 @@
 
                 @if (TempData["ErrorMessage"] != null)
                 {
-                    <div class="alert alert-success text-center fw-semibold">
+                    <div class="alert alert-danger text-center fw-semibold">
                         @TempData["ErrorMessage"]
                     </div>
                 }
@@ -65,7 +67,8 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="Contact" class="form-label"></label>
-                            <input asp-for="Contact" class="form-control" placeholder="Enter contact number" />
+                            <input asp-for="Contact" class="form-control" placeholder="Enter contact number"
+                                   maxlength="10" pattern="\d{10}" title="Enter exactly 10 digits" />
                             <span asp-validation-for="Contact" class="text-danger"></span>
                         </div>
                         <div class="col-md-6">
@@ -86,9 +89,11 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="Password" class="form-label"></label>
-                            <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" placeholder="Create a password" />
+                            <input asp-for="Password" class="form-control" type="password" autocomplete="new-password"
+                                   placeholder="Create a password"
+                                   pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$"
+                                   title="At least 8 characters, 1 uppercase, 1 digit, and 1 special character" />
                             <span asp-validation-for="Password" class="text-danger"></span>
-                           
                         </div>
                     </div>
 

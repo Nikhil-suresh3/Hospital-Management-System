@@ -18,14 +18,6 @@
                     <div class="alert alert-danger text-center fw-semibold">@ViewBag.ErrorMessage</div>
                 }
 
-                @* Display success alert after registration *@
-                @if (TempData["SuccessMessage"] != null)
-                {
-                    <script>
-                        alert('@TempData["SuccessMessage"]');
-                    </script>
-                }
-
                 <form asp-action="PatientLogin" method="post" id="patientLoginForm" novalidate>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email-Id</label>
