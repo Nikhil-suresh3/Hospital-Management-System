@@ -1,4 +1,4 @@
-﻿@model LabDashboardViewModel
+﻿@* @model LabDashboardViewModel
 @{
     ViewData["Title"] = "Lab Technician Dashboard";
     Layout = "~/Views/Shared/_LabLayout.cshtml";
@@ -36,6 +36,81 @@
             </div>
             <div class="card-body">
                 <h5 class="card-title display-6">@Model.ReportTypes.Count()</h5>
+                <p class="card-text">Distinct test categories recorded.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-4">Report Type Breakdown</h4>
+@if (Model.ReportTypes.Any())
+{
+    <table class="table table-bordered table-hover table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Test Type</th>
+                <th>Report Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ReportTypes.OrderByDescending(r => r.Count))
+            {
+                <tr>
+                    <td>@item.Type</td>
+                    <td>@item.Count</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No reports have been uploaded yet.</div>
+}
+
+<div class="mt-4 text-end">
+    <a href="@Url.Action("Upload", "LabReport")" class="btn btn-primary">
+        <i class="bi bi-cloud-upload me-1"></i> Upload New Lab Report
+    </a>
+</div> *@
+@model LabDashboardViewModel
+@{
+    ViewData["Title"] = "Lab Technician Dashboard";
+    Layout = "~/Views/Shared/_LabLayout.cshtml";
+}
+
+<h2 class="mb-4">Lab Report Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4 d-flex">
+        <div class="card text-white bg-primary shadow h-100 w-100">
+            <div class="card-header">
+                <i class="bi bi-file-earmark-text me-2"></i>Total Reports
+            </div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.TotalReports</h5>
+                <p class="card-text">All uploaded lab reports since system launch.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card text-white bg-success shadow h-100 w-100">
+            <div class="card-header">
+                <i class="bi bi-calendar-day me-2"></i>Reports Today
+            </div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.ReportsToday</h5>
+                <p class="card-text">Reports uploaded today by lab technicians.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card text-white bg-info shadow h-100 w-100">
+            <div class="card-header">
+                <i class="bi bi-bar-chart-line me-2"></i>Report Types
+            </div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.ReportTypes.Count</h5>
                 <p class="card-text">Distinct test categories recorded.</p>
             </div>
         </div>

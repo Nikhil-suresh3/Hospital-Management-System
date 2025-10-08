@@ -157,7 +157,7 @@ namespace CureHospital.Controllers
 
             if (!string.IsNullOrWhiteSpace(testType))
                 reports = reports.Where(r => r.TestType.Contains(testType));
-
+           
             var vm = new DoctorLabReportsViewModel
             {
                 Doctor = doctor,

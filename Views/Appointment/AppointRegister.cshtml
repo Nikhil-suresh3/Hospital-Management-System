@@ -1,133 +1,23 @@
-﻿@* @{
+﻿@{
+
     ViewBag.Title = "Book Appointment";
+
     Layout = "~/Views/Shared/_Layout.cshtml";
+
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/AppointRegister.css" />
+
 }
 
 <div class="container py-4">
+
     @if (TempData["Success"] != null)
+
     {
-        <script>alert('@TempData["Success"]');</script>
-    } *@
+        <div class="alert alert-success text-center">@TempData["Success"]</div>
 
-    <!-- User Type Selection -->
-    @* <div id="userTypeSection" class="appointment-card mx-auto">
-        <h4 class="text-center mb-3">Select User Type</h4>
-        <div class="d-flex justify-content-center">
-            <div class="form-check me-4">
-                <input class="form-check-input" type="radio" name="userType" id="newUser" />
-                <label class="form-check-label" for="newUser">New User</label>
-            </div>
-            <div class="form-check">
-                <input class="form-check-input" type="radio" name="userType" id="oldUser" />
-                <label class="form-check-label" for="oldUser">Old User</label>
-            </div>
-        </div>
-    </div> *@
-
-    <!-- Appointment Form -->
-    @* <div id="appointmentSection" class="appointment-card mx-auto" style="display: none;">
-        <h3 class="text-center mb-3">Book Appointment</h3>
-        <form id="appointmentForm" method="post" asp-action="ConfirmAppointment" asp-controller="Appointment"> *@
-
-            <!-- Old User -->
-            @* <div class="mb-3 old-user-field" style="display: none;">
-                <label>Email</label>
-                <input type="email" class="form-control" id="patientEmail" name="oldUserEmail" required />
-            </div> *@
-
-            <!-- New User -->
-            @* <div class="new-user-fields">
-                <div class="mb-3"><label>Patient Name</label><input type="text" class="form-control" id="patientName" name="PatientName" /></div>
-                <div class="mb-3"><label>Age</label><input type="number" class="form-control" id="age" name="Age" /></div>
-                <div class="mb-3">
-                    <label>Gender</label>
-                    <select class="form-select" id="gender" name="Gender">
-                        <option disabled selected>Select Gender</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Other</option>
-                    </select>
-                </div> *@
-            @*     <div class="mb-3"><label>Date of Birth</label><input type="date" class="form-control" id="dob" name="DOB" /></div>
-                <div class="mb-3"><label>Email</label><input type="email" class="form-control" id="emailId" name="newUserEmail" /></div>
-                <div class="mb-3"><label>Contact</label><input type="tel" class="form-control" id="contactNumber" name="Contact" /></div>
-                <div class="mb-3"><label>Address</label><input type="text" class="form-control" id="address" name="Address" /></div>
-                <div class="mb-3"><label>Password</label><input type="password" class="form-control" id="passwordNew" name="Password" /></div>
-            </div> *@
-
-            <!-- Common Fields -->
-            @* <div class="mb-3">
-                <label>Department</label>
-                <select class="form-select" id="department" name="Department" required>
-                    <option disabled selected>Select Department</option>
-                    @foreach (var dept in ViewBag.Departments as List<string>)
-                    {
-                        <option value="@dept">@dept</option>
-                    }
-                </select>
-            </div> *@
-
-            @* <div class="mb-3">
-                <label>Doctor</label>
-                <select class="form-select" id="doctor" name="DoctorId" required>
-                    <option disabled selected>Select Doctor</option>
-                    @foreach (var doc in ViewBag.Doctors as List<CureHospital.Models.Doctor>)
-                    {
-                        <option value="@doc.DoctorId">@doc.User.Name</option>
-                    }
-                </select>
-            </div> *@
-
-            @* <div class="mb-3"><label>Schedule Date</label><input type="date" class="form-control" id="ScheduleDate" name="ScheduleDate" required /></div>
-
-            <div class="mb-3">
-                <label>Session</label>
-                <div class="btn-group w-100">
-                    <input type="radio" class="btn-check" name="session" id="morning" value="Morning" required />
-                    <label class="btn btn-outline-primary" for="morning">Morning</label>
-                    <input type="radio" class="btn-check" name="session" id="afternoon" value="Afternoon" />
-                    <label class="btn btn-outline-warning" for="afternoon">Afternoon</label>
-                    <input type="radio" class="btn-check" name="session" id="evening" value="Evening" />
-                    <label class="btn btn-outline-dark" for="evening">Evening</label>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label>Select Time</label>
-                <select class="form-select" id="ScheduleTime" name="ScheduleTime" required>
-                    <option disabled selected>Select a time</option>
-                </select>
-            </div> *@
-
-            @* <div class="mb-3"><label>Consultation Fee (₹)</label><input type="number" class="form-control" id="consultationFee" name="ConsultationFee" required readonly /></div>
-
-            <button type="submit" class="btn btn-success w-100">Confirm Appointment</button> *@
-@* 
-        </form>
-
-    </div>
-</div>
-
-@section Scripts {
-    <script src="~/js/AppointRegister.js"></script>
-} *@
-@{
-    ViewBag.Title = "Book Appointment";
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
-
-@section Styles {
-    <link rel="stylesheet" href="~/css/AppointRegister.css" />
-}
-
-<div class="container py-4">
-    @if (TempData["Success"] != null)
-    {
-        <script>alert('@TempData["Success"]');</script>
     }
 
     <!-- User Type Selection -->
@@ -159,7 +49,6 @@
             <!-- New User -->
             <div class="new-user-fields">
                 <div class="mb-3"><label>Patient Name</label><input type="text" class="form-control" id="patientName" name="PatientName" /></div>
-                <div class="mb-3"><label>Age</label><input type="number" class="form-control" id="age" name="Age" /></div>
                 <div class="mb-3">
                     <label>Gender</label>
                     <select class="form-select" id="gender" name="Gender">
@@ -171,7 +60,7 @@
                 </div>
                 <div class="mb-3"><label>Date of Birth</label><input type="date" class="form-control" id="dob" name="DOB" /></div>
                 <div class="mb-3"><label>Email</label><input type="email" class="form-control" id="emailId" name="newUserEmail" /></div>
-                <div class="mb-3"><label>Contact</label><input type="tel" class="form-control" id="contactNumber" name="Contact" /></div>
+                <div class="mb-3"><label>Contact</label><input type="tel" class="form-control" id="contactNumber" name="Contact" pattern="\d{10}" maxlength="10" required /></div>
                 <div class="mb-3"><label>Address</label><input type="text" class="form-control" id="address" name="Address" /></div>
                 <div class="mb-3"><label>Password</label><input type="password" class="form-control" id="passwordNew" name="Password" /></div>
             </div>
@@ -181,9 +70,12 @@
                 <label>Department</label>
                 <select class="form-select" id="department" name="Department" required>
                     <option disabled selected>Select Department</option>
+
                     @foreach (var dept in ViewBag.Departments as List<string>)
+
                     {
                         <option value="@dept">@dept</option>
+
                     }
                 </select>
             </div>
@@ -192,9 +84,12 @@
                 <label>Doctor</label>
                 <select class="form-select" id="doctor" name="DoctorId" required>
                     <option disabled selected>Select Doctor</option>
+
                     @foreach (var doc in ViewBag.Doctors as List<CureHospital.Models.Doctor>)
+
                     {
                         <option value="@doc.DoctorId">@doc.User.Name</option>
+
                     }
                 </select>
             </div>
@@ -220,10 +115,10 @@
                 </select>
             </div>
 
-            @* <div class="mb-3"><label>Consultation Fee (₹)</label><input type="number" class="form-control" id="consultationFee" name="ConsultationFee" required readonly /></div>
-
-            <button type="submit" class="btn btn-success w-100">Confirm Appointment</button> *@
-            <div class="mb-3"><label>Consultation Fee (₹)</label><input type="number" class="form-control" id="consultationFee" name="ConsultationFee" required readonly /></div>
+            <div class="mb-3">
+                <label>Consultation Fee (₹)</label>
+                <input type="number" class="form-control" id="consultationFee" name="ConsultationFee" required readonly />
+            </div>
 
             <div class="mb-3">
                 <label>Payment Method</label>
@@ -236,11 +131,13 @@
             </div>
 
             <button type="submit" class="btn btn-success w-100">Confirm Appointment</button>
-
         </form>
     </div>
 </div>
 
 @section Scripts {
     <script src="~/js/AppointRegister.js"></script>
+
 }
+
+
