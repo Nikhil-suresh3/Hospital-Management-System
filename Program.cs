@@ -1,4 +1,5 @@
 ﻿using CureHospital.Models;
+using CureHospital.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,7 +20,7 @@ builder.Services.AddSession(options =>
 
 builder.Services.AddSession();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
-
+builder.Services.AddScoped<ILabReportService, LabReportService>();
 
 builder.Services.AddCors(options =>
 {
