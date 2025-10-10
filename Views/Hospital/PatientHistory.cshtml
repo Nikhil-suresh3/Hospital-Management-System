@@ -15,14 +15,21 @@
 }
 
 <div class="container mt-4">
-    <h2 class="fw-bold mb-3">🧑‍⚕️ Patient History: @user?.Name</h2>
+    <a asp-action="DoctorAppointments"
+       asp-controller="Hospital"
+       asp-route-userId="@ViewBag.Doctor?.UserId"
+       class="row justify-content-center btn btn-warning mb-3">
+        ← Back to Appointments
+    </a>
+
+    <h2 class="fw-bold mb-3">Patient History: @user?.Name</h2>
     <hr />
 
     <div class="row g-4">
         <div class="col-lg-12">
             <!-- Patient Info -->
             <div class="card mb-4">
-                <div class="card-header">👤 Patient Details</div>
+                <div class="card-header">Patient Details</div>
                 <div class="card-body">
                     <div class="row mb-2">
                         <div class="col-md-6"><strong>Name:</strong> @user?.Name</div>
@@ -41,7 +48,7 @@
 
             <!-- Appointment History -->
             <div class="card mb-4">
-                <div class="card-header">📅 Appointment History</div>
+                <div class="card-header">Appointment History</div>
                 <div class="card-body">
                     @if (appointments != null && appointments.Any())
                     {
@@ -74,7 +81,7 @@
 
             <!-- Lab Reports -->
             <div class="card mb-4">
-                <div class="card-header">🧪 Lab Reports</div>
+                <div class="card-header">Lab Reports</div>
                 <div class="card-body">
                     @if (reports != null && reports.Any())
                     {

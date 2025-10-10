@@ -706,7 +706,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 
-namespace hms.Controllers
+namespace CureHospital.Controllers
 {
     public class AppointmentController : Controller
     {
