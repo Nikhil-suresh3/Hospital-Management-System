@@ -4,49 +4,53 @@
     Layout = null;
 }
 
-    <div class="container">
-        <div class="row justify-content-center align-items-center" style="min-height: 100vh">
-            <div class="col-12 d-flex justify-content-center">
-                <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
-                    <h3 class="text-center mb-4">Admin Login</h3>
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 100vh">
+        <div class="col-12 d-flex justify-content-center">
+            <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+                <h3 class="text-center mb-4">Admin Login</h3>
 
-                    <form asp-action="Login" asp-controller="AdminLogin" method="post" id="loginForm" novalidate>
-                        @Html.AntiForgeryToken()
+                <form asp-action="Login" asp-controller="AdminLogin" method="post" novalidate>
+                    @Html.AntiForgeryToken()
 
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="Email" required />
-                            <div id="emailError" class="invalid-feedback"></div>
-                        </div>
+                    <!-- Validation Summary with bullet removed -->
+                    <div class="text-danger text-center mb-3 validation-summary-errors">
+                        <ul style="list-style-type: none; padding-left: 0; margin-bottom: 0;">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
 
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" name="Password" required />
-                            <div id="passwordError" class="invalid-feedback"></div>
-                        </div>
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", required = "required" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
 
-                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", required = "required" })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    </div>
 
-                        @if (ViewBag.LoginMessage != null)
-                        {
-                            <div class="mt-3 text-center fw-semibold text-danger">@ViewBag.LoginMessage</div>
-                        }
-                    </form>
-                </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
             </div>
         </div>
     </div>
+</div>
+
 @{
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
           rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
           rel="stylesheet" />
 
-    <!-- Bootstrap 5 JS Bundle (includes Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <link rel="stylesheet" href="~/css/AdminLoginPage.css" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src ="~/js/AdminLoginPage.js"></script>
+    <script src="~/js/AdminLoginPage.js"></script>
 }
-

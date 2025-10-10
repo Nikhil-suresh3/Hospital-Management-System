@@ -12,7 +12,6 @@ public class AdminLoginController : Controller
         _db = db;
         _httpClientFactory = httpClientFactory;
     }
-   
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginDto dto)
@@ -28,20 +27,15 @@ public class AdminLoginController : Controller
 
         var result = await response.Content.ReadFromJsonAsync<TokenResponse>();
         Console.WriteLine(result);
-        //if (result == null || string.IsNullOrEmpty(result.Token))
-        //{
-        //    ModelState.AddModelError("", "Login failed. No token received.");
-        //    return View(dto);
-        //}
+
         HttpContext.Session.SetString("JwtToken", result.Token);
         HttpContext.Session.SetString("UserEmail", dto.Email);
 
-        // 🔍 Fetch user from database to get role
+        //  Fetch user from database to get role
         var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
         if (user == null)
         {
             ModelState.AddModelError("", "User not found");
-            
             return View(dto);
         }
 

@@ -46,8 +46,9 @@ async Task SeedAdminUserAsync(WebApplication app)
             Gender = "Male",
             Email = "admin@curehospital.com",
             Contact = "9074600897",
-            Role = "Admin",
+            Role = "Admin"
         };
+
         admin.PasswordHash = hasher.HashPassword(admin, "Admin@123");
 
         await db.Users.AddAsync(admin);
@@ -56,7 +57,8 @@ async Task SeedAdminUserAsync(WebApplication app)
 }
 
 
-// ✅ Call the seeding method
+
+//  Call the seeding method
 SeedAdminUserAsync(app).GetAwaiter().GetResult();
 
 

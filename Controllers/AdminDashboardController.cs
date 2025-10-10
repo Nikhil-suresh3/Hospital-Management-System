@@ -1,6 +1,7 @@
 ﻿using CureHospital.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using System.Numerics;
 
 public class AdminDashboardController : Controller
@@ -49,16 +50,16 @@ public class AdminDashboardController : Controller
         var existingUser = _context.Users.FirstOrDefault(u => u.Email == email);
         if (existingUser != null)
             return Json(new { message = $"User with email \"{email}\" already exists." });
-
+        var passwordHasher = new PasswordHasher<User>();
         var user = new User
         {
             Email = email,
             Name = name,
             Contact = contact,
             Role = role,
-            PasswordHash = password,
             Gender = gender
         };
+        user.PasswordHash = passwordHasher.HashPassword(user, password);
 
         _context.Users.Add(user);
         _context.SaveChanges();

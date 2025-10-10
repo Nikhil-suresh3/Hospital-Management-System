@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using CureHospital.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using System;
 using System.Linq;
 
@@ -38,6 +39,7 @@ namespace CureHospital.Controllers
         }
 
         [HttpPost]
+
         public IActionResult StaffLogin(string role, string username, string password)
         {
             if (string.IsNullOrWhiteSpace(role) || string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
@@ -47,12 +49,18 @@ namespace CureHospital.Controllers
             }
 
             var matchedUser = _context.Users
-                .FirstOrDefault(u =>
-                    u.Email == username &&
-                    u.PasswordHash == password &&
-                    u.Role.ToLower() == role.ToLower());
+                .FirstOrDefault(u => u.Email == username && u.Role.ToLower() == role.ToLower());
 
             if (matchedUser == null)
+            {
+                TempData["ErrorMessage"] = "Invalid credentials or role mismatch.";
+                return RedirectToAction("StaffLogin");
+            }
+
+            var hasher = new PasswordHasher<User>();
+            var result = hasher.VerifyHashedPassword(matchedUser, matchedUser.PasswordHash, password);
+
+            if (result != PasswordVerificationResult.Success)
             {
                 TempData["ErrorMessage"] = "Invalid credentials or role mismatch.";
                 return RedirectToAction("StaffLogin");
@@ -63,10 +71,9 @@ namespace CureHospital.Controllers
             switch (matchedUser.Role.ToLower())
             {
                 case "doctor":
-                    var doctor = GetDoctorByUserId(matchedUser.UserId);
+                var doctor = GetDoctorByUserId(matchedUser.UserId);
                     if (doctor != null)
-                        return RedirectToAction("DoctorDashboard", new { userId = doctor.UserId });///Hospital/DoctorDashboard?userId=101
-
+                        return RedirectToAction("DoctorDashboard", new { userId = doctor.UserId });
                     break;
 
                 case "pharmacist":
@@ -85,7 +92,8 @@ namespace CureHospital.Controllers
             return RedirectToAction("StaffLogin");
         }
 
-        public IActionResult DoctorDashboard(int userId)
+
+    public IActionResult DoctorDashboard(int userId)
         {
             var doctor = GetDoctorByUserId(userId);
             if (doctor == null) return RedirectToAction("StaffLogin");
@@ -246,14 +254,16 @@ namespace CureHospital.Controllers
 
                 if (!string.IsNullOrWhiteSpace(updatedDoctor.User.PasswordHash))
                 {
-                    doctor.User.PasswordHash = updatedDoctor.User.PasswordHash;
+                    var passwordHasher = new PasswordHasher<User>();
+                    string hashedPassword = passwordHasher.HashPassword(doctor.User, updatedDoctor.User.PasswordHash);
+                    doctor.User.PasswordHash = hashedPassword;
                 }
             }
 
             _context.SaveChanges();
             return RedirectToAction("DoctorProfile", new { userId = doctor.UserId });
         }
-       
+
 
         [HttpPost]
         public JsonResult FetchLabReports(string query, string doctorEmail)

@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using CureHospital.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,51 +28,55 @@ namespace CureHospital.Controllers
         // POST: Patient/Registration
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Register(PatientRegistrationViewModel model)
+    public IActionResult Register(PatientRegistrationViewModel model)
+    {
+        if (!ModelState.IsValid)
         {
-            if (!ModelState.IsValid)
-            {
-                TempData["ErrorMessage"] = "Please correct the errors and try again.";
-                return View("PatientRegistration", model);
-            }
-
-            if (_context.Users.Any(u => u.Email == model.Email))
-            {
-                ModelState.AddModelError("Email", "Email is already registered.");
-                TempData["ErrorMessage"] = "Please correct the errors and try again.";
-                return View("PatientRegistration", model);
-            }
-
-            var user = new User
-            {
-                Name = model.FullName,
-                Email = model.Email,
-                Gender = model.Gender,
-                Contact = model.Contact,
-                PasswordHash = model.Password, //  Plain text for local use
-                Role = UserRole.Patient.ToString()
-            };
-
-            _context.Users.Add(user);
-            _context.SaveChanges();
-
-            var patient = new Patient
-            {
-                UserId = user.UserId,
-                Password=user.PasswordHash,
-                Address = model.Address,
-                DateOfBirth = model.DateOfBirth
-            };
-
-            _context.Patients.Add(patient);
-            _context.SaveChanges();
-
-            TempData["SuccessMessage"] = "Registration successful!";
-            return RedirectToAction("LandingPage", "Hospital");
+            TempData["ErrorMessage"] = "Please correct the errors and try again.";
+            return View("PatientRegistration", model);
         }
 
-        // GET: Patient/Login
-        [HttpGet]
+        if (_context.Users.Any(u => u.Email == model.Email))
+        {
+            ModelState.AddModelError("Email", "Email is already registered.");
+            TempData["ErrorMessage"] = "Please correct the errors and try again.";
+            return View("PatientRegistration", model);
+        }
+
+        var passwordHasher = new PasswordHasher<User>();
+        var user = new User
+        {
+            Name = model.FullName,
+            Email = model.Email,
+            Gender = model.Gender,
+            Contact = model.Contact,
+            Role = UserRole.Patient.ToString()
+        };
+
+        string hashedPassword = passwordHasher.HashPassword(user, model.Password);
+        user.PasswordHash = hashedPassword;
+
+        _context.Users.Add(user);
+        _context.SaveChanges();
+
+        var patient = new Patient
+        {
+            UserId = user.UserId,
+            Password = hashedPassword, //  Store hashed password here too
+            Address = model.Address,
+            DateOfBirth = model.DateOfBirth
+        };
+
+        _context.Patients.Add(patient);
+        _context.SaveChanges();
+
+        TempData["SuccessMessage"] = "Registration successful!";
+        return RedirectToAction("LandingPage", "Hospital");
+    }
+
+
+    // GET: Patient/Login
+    [HttpGet]
         public IActionResult PatientLogin()
         {
             ViewBag.HideHeader = true;
@@ -85,15 +90,19 @@ namespace CureHospital.Controllers
         public IActionResult PatientLogin(string email, string password)
         {
             var user = _context.Users
-                .FirstOrDefault(u => u.Email == email
-                                  && u.PasswordHash == password
-                                  && u.Role == UserRole.Patient.ToString());
+                .FirstOrDefault(u => u.Email == email && u.Role == UserRole.Patient.ToString());
 
             if (user != null)
             {
-                HttpContext.Session.SetString("PatientEmail", email);
-                TempData["SuccessMessage"] = "Login successful!";
-                return RedirectToAction("PatientDashboard");
+                var hasher = new PasswordHasher<User>();
+                var result = hasher.VerifyHashedPassword(user, user.PasswordHash, password);
+
+                if (result == PasswordVerificationResult.Success)
+                {
+                    HttpContext.Session.SetString("PatientEmail", email);
+                    TempData["SuccessMessage"] = "Login successful!";
+                    return RedirectToAction("PatientDashboard");
+                }
             }
 
             ViewBag.ErrorMessage = "Invalid email or password.";
@@ -276,8 +285,11 @@ namespace CureHospital.Controllers
 
             if (!string.IsNullOrWhiteSpace(model.PasswordHash))
             {
-                patient.User.PasswordHash = model.PasswordHash;
-                patient.Password = model.PasswordHash; // Sync to Patient table
+                var passwordHasher = new PasswordHasher<User>();
+                string hashedPassword = passwordHasher.HashPassword(patient.User, model.PasswordHash);
+
+                patient.User.PasswordHash = hashedPassword;
+                patient.Password = hashedPassword; // Sync to Patient table
             }
 
             // Update Patient
@@ -289,7 +301,8 @@ namespace CureHospital.Controllers
             return PartialView("_PatientProfile", model);
         }
 
-        [HttpGet]
+
+    [HttpGet]
         public IActionResult MedicalHistoryPartial()
         {
             var email = HttpContext.Session.GetString("PatientEmail");
