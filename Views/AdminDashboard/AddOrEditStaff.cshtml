@@ -12,7 +12,6 @@
 }
 
 <div class="container mt-4">
-    <a asp-action="StaffList" asp-controller="AdminDashboard" class="btn btn-danger mb-3">Cancel</a>
 
     <h3>@ViewData["Title"]</h3>
     <form id="staffForm">
@@ -72,8 +71,9 @@
                 }
             </select>
         </div>
-
         <button type="submit" class="btn btn-success">@ViewData["Title"]</button>
+        <a asp-action="StaffList" asp-controller="AdminDashboard" class="btn btn-danger">Cancel</a>
+
     </form>
 </div>
 
