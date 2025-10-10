@@ -126,16 +126,6 @@ public class AdminDashboardController : Controller
             }
         }
 
-        if (user.Role == "Patient")
-        {
-            var patient = _context.Patients.Include(p => p.Appointments).FirstOrDefault(p => p.UserId == user.UserId);
-            if (patient != null)
-            {
-                _context.Appointments.RemoveRange(patient.Appointments);
-                _context.Patients.Remove(patient);
-            }
-        }
-
         _context.Users.Remove(user);
         _context.SaveChanges();
         return Json(new { message = "User deleted successfully." });
@@ -153,11 +143,33 @@ public class AdminDashboardController : Controller
     // Patient list view
     public IActionResult PatientList()
     {
-        var patients = _context.Users
-            .Where(u => u.Role == "Patient")
+        var today = DateTime.Today;
+
+        var model = _context.Patients
+            .Include(p => p.User)
+            .Include(p => p.Appointments)
+                .ThenInclude(a => a.Doctor)
+                    .ThenInclude(d => d.User)
+            .Select(p => new PatientAppointmentViewModel
+            {
+                Name = p.User.Name,
+                Email = p.User.Email,
+                Appointments = p.Appointments
+                    .Where(a => a.ScheduleDate.Date == today)
+                    .Select(a => new AppointmentInfo
+                    {
+                        Time = a.ScheduleDate.Date.Add(a.ScheduleTime),
+                        Department = a.Department,
+                        DoctorName = a.Doctor.User.Name
+                    }).ToList()
+            })
+            .Where(p => p.Appointments.Any())
             .ToList();
-        return View(patients);
+
+        return View(model);
     }
+
+
     public IActionResult AddOrEditStaff(string email = null)
     {
         ViewBag.Departments = new List<string> { "Cardiology", "Orthopedics", "General Medicine", "Pediatrics", "Dermatology", "ENT"};
