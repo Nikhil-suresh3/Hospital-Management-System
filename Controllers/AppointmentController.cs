@@ -92,6 +92,8 @@ namespace CureHospital.Controllers
                 .Include(p => p.User)
                 .FirstOrDefault(p => p.User.Email == Email);
 
+            int patientId;
+
             if (existingPatient == null)
             {
                 var dob = DateTime.Parse(DOB);
@@ -117,24 +119,40 @@ namespace CureHospital.Controllers
                     UserId = user.UserId,
                     DateOfBirth = dob,
                     Address = Address,
-                    Password = hashedPassword //  Store hashed password here too
+                    Password = hashedPassword
                 };
 
                 _context.Patients.Add(patient);
                 _context.SaveChanges();
 
+                patientId = patient.PatientId;
 
-                appointment.PatientId = patient.PatientId;
+                appointment.PatientId = patientId;
                 appointment.Gender = user.Gender;
                 appointment.PatientName = patientName;
                 appointment.Age = CalculateAge(dob);
             }
             else
             {
-                appointment.PatientId = existingPatient.PatientId;
+                patientId = existingPatient.PatientId;
+
+                appointment.PatientId = patientId;
                 appointment.Gender = existingPatient.User.Gender;
                 appointment.PatientName = existingPatient.User.Name;
                 appointment.Age = CalculateAge(existingPatient.DateOfBirth);
+            }
+
+            // ✅ Prevent patient from double-booking same time slot
+            bool patientSlotTaken = _context.Appointments.Any(a =>
+                a.PatientId == patientId &&
+                a.ScheduleDate.Date == appointment.ScheduleDate.Date &&
+                a.Session == appointment.Session &&
+                a.ScheduleTime == appointment.ScheduleTime);
+
+            if (patientSlotTaken)
+            {
+                TempData["Success"] = "⚠️ Patient already have an appointment at this time.";
+                return RedirectToAction("AppointRegister");
             }
 
             appointment.ConsultationFee = 300;
