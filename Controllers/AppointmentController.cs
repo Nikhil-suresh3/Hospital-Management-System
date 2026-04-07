@@ -67,6 +67,7 @@ namespace CureHospital.Controllers
         {
             string Email = oldUserEmail ?? newUserEmail;
             string patientName = Request.Form["PatientName"];
+            bool isExistingPatient = !string.IsNullOrEmpty(oldUserEmail);
 
             if (string.IsNullOrEmpty(Email))
             {
@@ -91,6 +92,11 @@ namespace CureHospital.Controllers
             var existingPatient = _context.Patients
                 .Include(p => p.User)
                 .FirstOrDefault(p => p.User.Email == Email);
+            if (isExistingPatient && existingPatient == null)
+            {
+                TempData["Success"] = "❌ No patient found with this email.";
+                return RedirectToAction("AppointRegister");
+            }
 
             int patientId;
 
@@ -142,7 +148,7 @@ namespace CureHospital.Controllers
                 appointment.Age = CalculateAge(existingPatient.DateOfBirth);
             }
 
-            // ✅ Prevent patient from double-booking same time slot
+            //  Prevent patient from double-booking same time slot
             bool patientSlotTaken = _context.Appointments.Any(a =>
                 a.PatientId == patientId &&
                 a.ScheduleDate.Date == appointment.ScheduleDate.Date &&

@@ -27,7 +27,8 @@
                         <td>@bill.PatientName</td>
                         <td>@bill.BillType</td>
                         <td>@bill.PaymentMethod</td>
-                        <td>@bill.Amount.ToString("C")</td>
+                        @* <td>@bill.Amount.ToString("C")</td> *@
+                        <td>@bill.Amount.ToString("C", new System.Globalization.CultureInfo("en-IN"))</td>
                         <td>@bill.BillDate.ToString("dd-MMM-yyyy")</td>
                     </tr>
                 }

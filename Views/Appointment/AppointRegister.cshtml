@@ -1,23 +1,16 @@
 ﻿@{
-
     ViewBag.Title = "Book Appointment";
-
     Layout = "~/Views/Shared/_Layout.cshtml";
-
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/AppointRegister.css" />
-
 }
 
 <div class="container py-4">
-
     @if (TempData["Success"] != null)
-
     {
         <div class="alert alert-success text-center">@TempData["Success"]</div>
-
     }
 
     <!-- User Type Selection -->
@@ -48,7 +41,10 @@
 
             <!-- New User -->
             <div class="new-user-fields">
-                <div class="mb-3"><label>Patient Name</label><input type="text" class="form-control" id="patientName" name="PatientName" /></div>
+                <div class="mb-3">
+                    <label>Patient Name</label>
+                    <input type="text" class="form-control" id="patientName" name="PatientName" />
+                </div>
                 <div class="mb-3">
                     <label>Gender</label>
                     <select class="form-select" id="gender" name="Gender">
@@ -58,11 +54,30 @@
                         <option>Other</option>
                     </select>
                 </div>
-                <div class="mb-3"><label>Date of Birth</label><input type="date" class="form-control" id="dob" name="DOB" /></div>
-                <div class="mb-3"><label>Email</label><input type="email" class="form-control" id="emailId" name="newUserEmail" /></div>
-                <div class="mb-3"><label>Contact</label><input type="tel" class="form-control" id="contactNumber" name="Contact" pattern="\d{10}" maxlength="10" required /></div>
-                <div class="mb-3"><label>Address</label><input type="text" class="form-control" id="address" name="Address" /></div>
-                <div class="mb-3"><label>Password</label><input type="password" class="form-control" id="passwordNew" name="Password" /></div>
+                <div class="mb-3">
+                    <label>Date of Birth</label>
+                    <input type="date" class="form-control" id="dob" name="DOB" />
+                </div>
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="emailId" name="newUserEmail" />
+                </div>
+                <div class="mb-3">
+                    <label>Contact</label>
+                    <input type="tel" class="form-control" id="contactNumber" name="Contact" pattern="\d{10}" maxlength="10" required />
+                </div>
+                <div class="mb-3">
+                    <label>Address</label>
+                    <input type="text" class="form-control" id="address" name="Address" />
+                </div>
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="passwordNew" name="Password"
+                           placeholder="At least 8 chars, 1 uppercase, 1 digit, 1 special"
+                           pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$"
+                           title="Password must be at least 8 characters, include 1 uppercase letter, 1 number, and 1 special character"
+                           required />
+                </div>
             </div>
 
             <!-- Common Fields -->
@@ -70,12 +85,9 @@
                 <label>Department</label>
                 <select class="form-select" id="department" name="Department" required>
                     <option disabled selected>Select Department</option>
-
                     @foreach (var dept in ViewBag.Departments as List<string>)
-
                     {
                         <option value="@dept">@dept</option>
-
                     }
                 </select>
             </div>
@@ -84,17 +96,17 @@
                 <label>Doctor</label>
                 <select class="form-select" id="doctor" name="DoctorId" required>
                     <option disabled selected>Select Doctor</option>
-
                     @foreach (var doc in ViewBag.Doctors as List<CureHospital.Models.Doctor>)
-
                     {
                         <option value="@doc.DoctorId">@doc.User.Name</option>
-
                     }
                 </select>
             </div>
 
-            <div class="mb-3"><label>Schedule Date</label><input type="date" class="form-control" id="ScheduleDate" name="ScheduleDate" required /></div>
+            <div class="mb-3">
+                <label>Schedule Date</label>
+                <input type="date" class="form-control" id="ScheduleDate" name="ScheduleDate" required />
+            </div>
 
             <div class="mb-3">
                 <label>Session</label>
@@ -137,7 +149,4 @@
 
 @section Scripts {
     <script src="~/js/AppointRegister.js"></script>
-
 }
-
-
